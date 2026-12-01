@@ -788,7 +788,7 @@ body {
     z-index: 2;                                 /* liegt vorne */
 }
 .karussell-eintrag[data-position="links"] {
-    left: calc(50% - 272px);                    /* 272px = halbe Mitte (140) + Abstand (12) + halbes Nachbarbild (120) */
+    /* 272px = halbe Mitte (140) + Abstand (12) + halbes Nachbarbild (120) */
     /* min() = nimmt den kleineren Wert. Auf breiteren Bildschirmen wäre «50% - 272px» zu weit innen
        (dann sähe man das ganze Nachbarbild). -71px = Bildmitte ausserhalb → nur ein Stück schaut am Rand hervor */
     left: min(calc(50% - 272px), -71px);
