@@ -47,3 +47,105 @@ document.addEventListener("DOMContentLoaded", () => {
         toggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
     }
 });
+
+
+// =========================================================
+// KARUSSELL (Startseite, «Meine Bilder»)
+// Das JavaScript merkt sich nur, welches Bild in der Mitte ist (Variable «aktiv»).
+// Daraus berechnet es für jedes Bild eine Position und schreibt sie ins Attribut
+// data-position. Wie die Positionen aussehen, bestimmt das CSS.
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+
+    const karussell = document.querySelector(".karussell");
+    if (!karussell) return;                     // nur auf Seiten mit Karussell weitermachen
+
+    // querySelectorAll = ALLE passenden Elemente (als Liste), nicht nur das erste
+    const eintraege = karussell.querySelectorAll(".karussell-eintrag");
+    const punkte = karussell.querySelectorAll(".karussell-punkt");
+    const zurueck = karussell.querySelector(".karussell-zurueck");
+    const weiter = karussell.querySelector(".karussell-weiter");
+    const anzahl = eintraege.length;            // .length = Anzahl Elemente in der Liste (hier 5)
+
+    let aktiv = 1;                              // Start: Bild 2 (Big Ben) in der Mitte, wie im Figma. Zählen beginnt bei 0!
+
+    // Abstand zur Mitte → Name der Position
+    const positionen = {
+        "-2": "weg-links",
+        "-1": "links",
+        "0": "mitte",
+        "1": "rechts",
+        "2": "weg-rechts"
+    };
+
+    // Funktion: zeigt das Bild mit der Nummer «index» in der Mitte
+    function zeigeBild(index) {
+        // % = Rest einer Division. So wird aus -1 die 4 und aus 5 die 0 → Endlosschleife
+        aktiv = (index + anzahl) % anzahl;
+
+        // forEach = für jedes Element der Liste einmal ausführen (eintrag = Element, i = Nummer)
+        eintraege.forEach((eintrag, i) => {
+            let abstand = i - aktiv;            // wie weit ist dieses Bild von der Mitte entfernt?
+
+            // Im Kreis denken: mehr als 2 Schritte nach rechts ist dasselbe wie links herum
+            if (abstand > 2) abstand -= anzahl;
+            if (abstand < -2) abstand += anzahl;
+
+            eintrag.dataset.position = positionen[abstand];   // dataset.position = Attribut data-position
+
+            // Unsichtbare Bilder für Screenreader ausblenden
+            eintrag.setAttribute("aria-hidden", Math.abs(abstand) === 2 ? "true" : "false");
+        });
+
+        // Punkte aktualisieren: nur der Punkt des aktiven Bildes bekommt aria-current="true"
+        punkte.forEach((punkt, i) => {
+            punkt.setAttribute("aria-current", i === aktiv ? "true" : "false");
+        });
+    }
+
+    // --- Pfeile ---
+    weiter.addEventListener("click", () => {
+        zeigeBild(aktiv + 1);
+    });
+
+    zurueck.addEventListener("click", () => {
+        zeigeBild(aktiv - 1);
+    });
+
+    // --- Punkte: direkt zu einem Bild springen ---
+    punkte.forEach((punkt, i) => {
+        punkt.addEventListener("click", () => {
+            zeigeBild(i);
+        });
+    });
+
+    // --- Klick auf ein Nachbarbild: dieses Bild in die Mitte holen ---
+    eintraege.forEach((eintrag, i) => {
+        eintrag.addEventListener("click", () => {
+            if (eintrag.dataset.position !== "mitte") {   // !== = ist NICHT gleich
+                zeigeBild(i);
+            }
+        });
+    });
+
+    // --- Wischen auf dem Handy ---
+    const liste = karussell.querySelector(".karussell-liste");
+    let startX = 0;                             // wo der Finger den Bildschirm berührt hat
+
+    // touchstart = Finger berührt den Bildschirm
+    liste.addEventListener("touchstart", (event) => {
+        startX = event.touches[0].clientX;      // waagrechte Position des Fingers merken
+    });
+
+    // touchend = Finger wird losgelassen
+    liste.addEventListener("touchend", (event) => {
+        const endX = event.changedTouches[0].clientX;
+        const strecke = endX - startX;          // positiv = nach rechts gewischt, negativ = nach links
+
+        if (strecke < -50) zeigeBild(aktiv + 1);  // mehr als 50px nach links → nächstes Bild
+        if (strecke > 50) zeigeBild(aktiv - 1);   // mehr als 50px nach rechts → vorheriges Bild
+    });
+
+    // Start: Positionen einmal setzen
+    zeigeBild(aktiv);
+});

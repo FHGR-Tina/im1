@@ -215,6 +215,14 @@ body {
         color: var(--color-primary);
         text-decoration: none;                  /* Links sind standardmässig unterstrichen → ausschalten */
         white-space: nowrap;                    /* nie umbrechen */
+        display: inline-block;                  /* nötig, damit transform (Vergrössern) bei einem Link funktioniert */
+        transform-origin: left center;          /* vergrössert sich von links aus, damit es nicht über den Rand der Pille rutscht */
+        transition: transform 0.2s ease, color 0.2s ease;  /* Grösse und Farbe ändern sich weich */
+
+        &:hover {
+            transform: scale(1.05);             /* scale = vergrössern: 1.05 = 5 % grösser */
+            color: var(--color-button);         /* Bordeaux (Dark Mode: Rosa), wie die Links */
+        }
     }
 
     /* --- Liste der Links: auf dem Handy ausgeblendet (dort kommt später das Menü-Overlay) --- */
@@ -229,11 +237,12 @@ body {
         font-size: var(--font-text);
         color: var(--color-button);             /* Bordeaux (Dark Mode: Rosa), wie im Figma */
         text-decoration: none;
+        text-underline-offset: 6px;             /* Abstand der Unterstreichung zum Text */
 
-        /* & = «dieses Element selbst» (hier .nav-link). &:hover = wenn die Maus darüber ist */
+        /* & = «dieses Element selbst» (hier .nav-link). &:hover = wenn die Maus darüber ist.
+           Unterstrichen = zeigt «das ist ein Link» (gleich wie im Footer) */
         &:hover {
             text-decoration: underline;
-            text-underline-offset: 4px;         /* Abstand der Unterstreichung zum Text */
         }
 
         /* aktive Seite: fett («Paragraph bold»), wie im Figma */
@@ -296,11 +305,6 @@ body {
     height: 37px;
     border-radius: var(--radius-pill);          /* Pillenform */
     background-color: var(--color-button);      /* Schalter: Bordeaux (Dark Mode: Rosa) */
-    transition: opacity 0.2s ease;
-
-    &:hover {
-        opacity: 0.85;                          /* Hover: 85 % Deckkraft → wirkt etwas heller */
-    }
 
     /* :focus-visible = sichtbarer Rahmen, wenn man mit der Tab-Taste darauf springt (Barrierefreiheit) */
     &:focus-visible {
@@ -396,6 +400,549 @@ body {
     .theme-uebergang,
     .theme-uebergang *,
     .theme-toggle .theme-toggle-knopf {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   FUSSZEILE (Footer)
+   Raster aus Figma:
+   - Mobile: alles untereinander
+   - Desktop: 3 gleich breite Spalten (wie die 3 Karten auf der Seite).
+     «Mein Lieblingsobjekt» belegt 2 Spalten, «Seiten» 1 Spalte.
+     Copyright darunter über die ganze Breite, mit Trennlinie.
+   ========================================================= */
+.footer {
+    display: grid;                              /* Grid = Raster aus Zeilen und Spalten */
+    gap: var(--space-l);                        /* Abstand zwischen den Bereichen: 24px Mobile, 32px Desktop */
+    padding: var(--space-xl) var(--space-margin) var(--space-l);  /* oben | links+rechts | unten */
+    background-color: var(--color-bg-2);        /* Beige (Dark Mode: Bordeaux) */
+
+    /* --- Spalte 1: Marke --- */
+    .footer-marke {
+        display: flex;
+        flex-direction: column;                 /* untereinander */
+        gap: var(--space-xs);                   /* 8px zwischen Titel und «Fujifilm X100VI» */
+    }
+
+    /* Titel + Stern nebeneinander */
+    .footer-titelzeile {
+        display: flex;
+        align-items: center;                    /* Stern vertikal mittig zum Text */
+        gap: var(--space-xs);
+    }
+
+    /* «Mein Lieblingsobjekt» und «Seiten»: Stil «Heading 3» */
+    .footer-titel {
+        font-family: var(--font-family-titel);  /* Lilita One */
+        font-size: var(--font-h3);
+        line-height: var(--line-height-titel);
+        color: var(--color-primary);
+        text-decoration: none;                  /* «Mein Lieblingsobjekt» ist ein Link → Unterstreichung aus */
+    }
+
+    /* Link «Mein Lieblingsobjekt»: gleicher Hover wie das Logo oben */
+    a.footer-titel {                            /* a.footer-titel = nur das <a> mit dieser Klasse, nicht das <p> «Seiten» */
+        text-underline-offset: 6px;             /* Abstand der Unterstreichung zum Text */
+
+        /* Hover: unterstrichen → zeigt «das ist ein Link», ohne dass sich die Grösse ändert.
+           Fett geht hier nicht: Lilita One gibt es nur in einer Strichstärke. */
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    .footer-stern {
+        width: 38px;                            /* Grösse aus Figma */
+        height: 38px;
+        flex-shrink: 0;
+        fill: var(--color-primary);             /* gleiche Farbe wie der Text, wechselt im Dark Mode mit */
+    }
+
+    /* --- Spalte 2: Seiten --- */
+    .footer-nav {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);               /* 8px zwischen den Links */
+            list-style: none;                   /* keine Aufzählungspunkte */
+        }
+
+        a {
+            color: var(--color-primary);
+            text-decoration: none;
+            text-underline-offset: 6px;
+
+            &:hover {
+                text-decoration: underline;     /* gleich wie die Links in der Navigation oben */
+            }
+        }
+    }
+
+    /* --- Copyright mit Trennlinie darüber --- */
+    .footer-copyright {
+        padding-top: var(--space-l);            /* Abstand zwischen Linie und Text */
+        border-top: 2px solid var(--color-primary);  /* Trennlinie aus Figma: 2px */
+
+        small {
+            font-size: inherit;                 /* <small> macht Text normalerweise kleiner, im Figma ist er gleich gross */
+        }
+    }
+}
+
+/* Desktop: 3-Spalten-Raster */
+@media (min-width: 1024px) {
+    .footer {
+        grid-template-columns: repeat(3, 1fr);  /* 3 Spalten, jede 1fr = ein gleich grosser Teil des Platzes */
+        column-gap: var(--space-gutter);        /* 20px zwischen den Spalten (wie im Figma) */
+
+        .footer-marke {
+            grid-column: span 2;                /* belegt 2 der 3 Spalten */
+        }
+
+        .footer-copyright {
+            grid-column: 1 / -1;                /* von der ersten bis zur letzten Spaltenlinie = ganze Breite */
+        }
+    }
+}
+
+
+/* =========================================================
+   HERO (Startseite: erster Bereich, den man sieht)
+   Mobile: Text oben, Bild darunter (Reihenfolge wie im HTML)
+   Desktop: zwei gleich breite Spalten, Bild links, Text rechts
+   ========================================================= */
+.hero {
+    display: flex;                              /* Flexbox wie im Unterricht */
+    flex-direction: column;                     /* Mobile: untereinander */
+    gap: var(--space-l);                        /* Abstand zwischen Text und Bild */
+    padding: var(--space-xl) var(--space-margin);  /* oben+unten | links+rechts */
+
+    /* --- Textbereich --- */
+    .hero-text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-s);                    /* Abstand zwischen Titelgruppe und Fliesstext */
+    }
+
+    /* «meine Lieblingskamera» + H1 ohne Abstand dazwischen (wie im Figma) */
+    .hero-titel {
+        display: flex;
+        flex-direction: column;
+    }
+
+    h1 {
+        width: min-content;                     /* so schmal wie das längste Wort → «FUJIFILM» und «X100VI» stehen
+                                                   immer auf zwei Zeilen, auf Mobile und Desktop (wie im Figma) */
+    }
+
+    /* --- Bildkarte: Bild auf beiger Fläche mit runden Ecken --- */
+    .hero-bild {
+        position: relative;                     /* Bezugspunkt für die Bildunterschrift (position: absolute) */
+        padding: var(--space-xs) var(--space-m);  /* Rand rund ums Bild: 8px oben/unten, 16px links/rechts */
+        background-color: var(--color-bg-2);    /* Beige (Dark Mode: Bordeaux) */
+        border-radius: 16px;                    /* Mobile kleiner als Desktop (aus Figma) */
+        overflow: hidden;                       /* nichts ragt über die runden Ecken hinaus */
+
+        img {
+            display: block;                     /* Bilder sind standardmässig inline → kleiner Abstand darunter. block entfernt ihn */
+            width: 100%;                        /* so breit wie die Karte */
+            height: auto;
+            aspect-ratio: 626 / 479;            /* Seitenverhältnis aus Figma (Querformat) */
+            object-fit: cover;                  /* Bild füllt die Fläche, überstehende Ränder werden abgeschnitten (wie im Unterricht) */
+        }
+
+        /* «fast immer dabei!»: liegt über dem Bild, unten links */
+        figcaption {
+            position: absolute;                 /* frei platzieren, relativ zur Bildkarte */
+            left: var(--space-m);               /* gleich weit links wie das Bild */
+            bottom: var(--space-xs);
+            font-size: 16px;                    /* Mobile kleiner (aus Figma) */
+        }
+    }
+}
+
+/* Desktop: zwei Spalten nebeneinander */
+@media (min-width: 1024px) {
+    .hero {
+        flex-direction: row;                    /* nebeneinander */
+        align-items: center;                    /* vertikal mittig */
+        gap: var(--space-gutter);               /* 20px wie im Figma-Raster */
+
+        .hero-text,
+        .hero-bild {
+            flex: 1;                            /* beide Spalten gleich breit (je die Hälfte) */
+        }
+
+        .hero-bild {
+            order: -1;                          /* order = Reihenfolge in Flexbox. -1 = vor allen anderen → Bild steht links,
+                                                   obwohl es im HTML nach dem Text kommt */
+            padding: var(--space-s) var(--space-l);  /* 16px oben/unten, 32px links/rechts */
+            border-radius: var(--radius-card);  /* 30px */
+
+            figcaption {
+                left: var(--space-l);
+                bottom: var(--space-s);
+                font-size: var(--font-akzent);  /* 32px */
+            }
+        }
+
+        .hero-text p:not(.akzent) {             /* :not(.akzent) = alle p AUSSER dem Handschrift-Untertitel */
+            max-width: 464px;                   /* Fliesstext so breit wie eine Spalte im Raster (wie im Figma) → gut lesbar */
+        }
+    }
+}
+
+
+/* =========================================================
+   SECTION-TITEL (wiederverwendbar für alle Sections)
+   Aufbau aus Figma: grosser Titel + Stern, darunter rechtsbündig
+   ein Handschrift-Untertitel, der leicht in den Titel hineinragt.
+   Wird auch bei «Meine Bilder», «Mehr über mich» usw. verwendet.
+   ========================================================= */
+.section-titel {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;                      /* Untertitel rechtsbündig unter dem Titel */
+    align-self: flex-start;                     /* nur so breit wie der Titel, nicht die ganze Zeile */
+
+    /* Titelzeile: Text + Stern nebeneinander */
+    h2 {
+        display: flex;
+        align-items: center;                    /* Stern vertikal mittig zum Text */
+        gap: var(--space-xs);                   /* 8px zwischen Text und Stern */
+        font-size: var(--font-h1);              /* im Figma so gross wie Heading 1 (40px / 120px), bleibt aber ein h2 (Gliederung) */
+        line-height: var(--line-height-titel);
+    }
+
+    .stern {
+        width: 44px;                            /* Mobile: Grösse aus Figma */
+        height: 44px;
+        flex-shrink: 0;
+        fill: var(--color-primary);             /* Textfarbe → wechselt im Dark Mode mit */
+    }
+
+    /* Untertitel ragt leicht nach oben in den Titel (negativer Abstand, wie im Figma) */
+    .akzent {
+        margin-top: -8px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .section-titel {
+        .stern {
+            width: 109px;                       /* Desktop: Grösse aus Figma */
+            height: 109px;
+        }
+
+        .akzent {
+            margin-top: -16px;
+        }
+    }
+}
+
+
+/* =========================================================
+   WARUM SIE (Startseite: drei Fakten-Karten)
+   Mobile: Karten untereinander
+   Desktop: 3 gleich breite Spalten (gleiches Raster wie der Footer)
+   ========================================================= */
+.warum {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);                        /* Mobile: 24px zwischen Titel und Karten */
+    padding: 0 var(--space-margin) var(--space-xl);  /* oben 0 (der Hero hat schon Abstand) | links+rechts | unten */
+}
+
+/* --- Liste der Karten --- */
+.fakten {
+    display: grid;                              /* Grid wie im Unterricht bei .card-grid */
+    gap: var(--space-gutter);                   /* Abstand zwischen den Karten */
+    list-style: none;                           /* keine Aufzählungspunkte */
+}
+
+/* --- eine Karte --- */
+.fakt-karte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);                       /* 8px zwischen Untertitel und Text */
+    height: 100%;                               /* alle Karten gleich hoch, auch wenn der Text unterschiedlich lang ist */
+    padding: var(--space-l);                    /* Innenabstand: 24px Mobile, 32px Desktop */
+    background-color: var(--color-card-akzent); /* Beige (Dark Mode: Rosa) – Variable aus Figma */
+    color: var(--color-text-akzent);            /* bleibt dunkel, auch im Dark Mode (helle Karte) */
+    border-radius: var(--radius-card);
+
+    /* Wert, z. B. «40,2 MP»: im HTML ein h3 (Gliederung), im Figma so gross wie Heading 2 */
+    h3 {
+        font-size: var(--font-h2);
+        margin-bottom: var(--space-xs);         /* zusammen mit gap ergibt das den grösseren Abstand nach dem Wert */
+    }
+
+    /* Untertitel, z. B. «Jedes Detail bleibt»: im HTML ein h4, im Figma im Stil Heading 3 (Lilita One) */
+    h4 {
+        font-family: var(--font-family-titel);
+        font-size: var(--font-h3);
+        font-weight: 400;                       /* Lilita One gibt es nur in 400 */
+    }
+}
+
+@media (min-width: 1024px) {
+    .warum {
+        gap: var(--space-xl);                   /* Desktop: 64px zwischen Titel und Karten */
+    }
+
+    .fakten {
+        grid-template-columns: repeat(3, 1fr);  /* 3 gleich breite Spalten */
+    }
+}
+
+
+/* =========================================================
+   MEINE BILDER (Startseite: Section mit Karussell)
+   ========================================================= */
+.bilder {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);                        /* Abstand Titel ↔ Karussell */
+    padding: var(--space-xl) 0;                 /* Mobile: kein Seitenrand, damit die Nachbarbilder bis an den Rand gehen */
+    background-color: var(--color-bg-3);        /* Rosa (Dark Mode: Weinrot) */
+
+    .section-titel {
+        margin-left: var(--space-margin);       /* der Titel bekommt den Seitenrand trotzdem */
+    }
+}
+
+
+/* =========================================================
+   KARUSSELL
+   Idee: Alle 5 Bilder liegen übereinander in der Mitte (position: absolute).
+   Jedes Bild hat ein Attribut data-position:
+   «weg-links» | «links» | «mitte» | «rechts» | «weg-rechts»
+   Das CSS legt fest, WO jede Position ist. Das JavaScript ändert nur das Attribut.
+   Weil left und width eine transition haben, gleiten die Bilder weich an den neuen Platz.
+   Endlosschleife: Ein Bild, das links verschwindet, kommt unsichtbar (opacity 0) rechts wieder herein.
+   ========================================================= */
+.karussell {
+    display: grid;                              /* Raster: [Pfeil] [Bilder] [Pfeil], darunter die Punkte */
+    grid-template-columns: auto 1fr auto;       /* auto = so breit wie der Pfeil, 1fr = der ganze Rest für die Bilder */
+    align-items: center;                        /* Pfeile vertikal mittig zu den Bildern */
+    gap: var(--space-l) var(--space-l);         /* Zeilenabstand | Spaltenabstand */
+}
+
+/* --- Bilderbereich (das «Fenster») --- */
+.karussell-liste {
+    grid-column: 1 / -1;                        /* Mobile: über die ganze Breite (die Pfeile sind dort ausgeblendet) */
+    position: relative;                         /* Bezugspunkt für die absolut positionierten Bilder */
+    height: 362px;                              /* Mobile: Höhe aus Figma (Bild + Bildtext) */
+    overflow: hidden;                           /* Bilder ausserhalb des Fensters werden abgeschnitten */
+    list-style: none;
+    touch-action: pan-y;                        /* Handy: senkrecht scrollen erlaubt, waagrechtes Wischen übernimmt unser JavaScript */
+}
+
+/* --- ein Bild mit Bildtext --- */
+.karussell-eintrag {
+    position: absolute;
+    top: 50%;                                   /* vertikal mittig … */
+    left: 50%;
+    width: 240px;                               /* Mobile: Grösse der Nachbarbilder (aus Figma) */
+    transform: translate(-50%, -50%);           /* … um die eigene halbe Grösse zurückschieben = genau zentriert */
+    transition: left 0.5s ease, width 0.5s ease, opacity 0.5s ease;  /* weiches Gleiten */
+    cursor: pointer;                            /* Nachbarbilder kann man anklicken */
+
+    figure {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-xs);                   /* 8px zwischen Bild und Text */
+    }
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 464 / 509;                /* Hochformat aus Figma */
+        object-fit: cover;                      /* Bild füllt die Fläche, Ränder werden abgeschnitten */
+        border-radius: var(--radius-card);
+    }
+
+    figcaption {
+        display: flex;
+        flex-direction: column;                 /* Titel und Ort untereinander */
+
+        strong {
+            font-size: var(--font-h4);          /* «Heading 4»: DM Sans Black */
+            font-weight: 900;
+        }
+    }
+}
+
+/* --- Positionen (Mobile) --- */
+.karussell-eintrag[data-position="mitte"] {
+    width: 280px;                               /* Mitte: grösser (aus Figma) */
+    cursor: default;
+    z-index: 2;                                 /* liegt vorne */
+}
+.karussell-eintrag[data-position="links"] {
+    left: calc(50% - 272px);                    /* 272px = halbe Mitte (140) + Abstand (12) + halbes Nachbarbild (120) */
+    z-index: 1;
+}
+.karussell-eintrag[data-position="rechts"] {
+    left: calc(50% + 272px);
+    z-index: 1;
+}
+.karussell-eintrag[data-position="weg-links"] {
+    left: calc(50% - 524px);                    /* ganz ausserhalb, nicht sichtbar */
+    opacity: 0;                                 /* durchsichtig → beim Wechsel von ganz links nach ganz rechts sieht man es nicht */
+    z-index: 0;
+}
+.karussell-eintrag[data-position="weg-rechts"] {
+    left: calc(50% + 524px);
+    opacity: 0;
+    z-index: 0;
+}
+
+/* --- Pfeil-Buttons (nur Desktop) --- */
+.karussell-pfeil {
+    display: none;                              /* Mobile: ausblenden, dort wischt man */
+    width: 69px;                                /* Grösse aus Figma */
+    height: 69px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+
+    .karussell-pfeil-grafik {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Standard: gefüllter Kreis, heller Pfeil (siehe img/icons/pfeil-button-*-default.svg) */
+    circle {
+        fill: var(--color-button);              /* Bordeaux (Dark Mode: Rosa) */
+        stroke: var(--color-button);
+        stroke-width: 2;
+        transition: fill 0.2s ease;
+    }
+
+    path {
+        fill: none;
+        stroke: var(--color-bg-1);              /* Creme (Dark Mode: Dunkelbraun) */
+        stroke-width: 4;
+        stroke-linecap: round;                  /* runde Linienenden */
+        stroke-linejoin: round;                 /* runde Ecke an der Pfeilspitze */
+        transition: stroke 0.2s ease;
+    }
+
+    /* Hover: nur Umrandung, Pfeil in Button-Farbe (siehe pfeil-button-*-hover.svg) */
+    &:hover {
+        circle {
+            fill: transparent;
+        }
+
+        path {
+            stroke: var(--color-button);
+        }
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 3px;
+        border-radius: 50%;
+    }
+}
+
+/* Rechter Pfeil = linker Pfeil gespiegelt. scaleX(-1) spiegelt waagrecht */
+.karussell-weiter .karussell-pfeil-grafik {
+    transform: scaleX(-1);
+}
+
+/* --- Punkte (Pagination) --- */
+.karussell-punkte {
+    grid-column: 1 / -1;                        /* über die ganze Breite, unter den Bildern */
+    display: flex;
+    justify-content: center;
+    gap: 12px;                                  /* Mobile (aus Figma) */
+}
+
+.karussell-punkt {
+    width: 12px;                                /* Mobile */
+    height: 12px;
+    padding: 0;
+    border: 2px solid var(--color-button);      /* Ring (siehe img/icons/punkt-*-inaktiv.svg) */
+    border-radius: 50%;                         /* 50 % = Kreis */
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    /* aktiver Punkt: ausgefüllt (siehe punkt-*-aktiv.svg). Das Attribut setzt das JavaScript */
+    &[aria-current="true"] {
+        background-color: var(--color-button);
+    }
+
+    &:hover {
+        background-color: var(--color-button);
+    }
+}
+
+/* --- Desktop --- */
+@media (min-width: 1024px) {
+    .bilder {
+        gap: var(--space-xl);
+        padding: var(--space-xl) var(--space-margin);   /* Desktop: normaler Seitenrand */
+
+        .section-titel {
+            margin-left: 0;
+        }
+    }
+
+    .karussell-pfeil {
+        display: block;                         /* Pfeile anzeigen */
+    }
+
+    .karussell-liste {
+        grid-column: 2;                         /* mittlere Spalte, zwischen den Pfeilen */
+        height: auto;
+        aspect-ratio: 1190 / 579;               /* Seitenverhältnis des Bild-Fensters aus Figma */
+    }
+
+    /* Desktop-Grössen in Prozent vom Fenster (1190px im Figma), damit es auch auf kleineren Bildschirmen passt */
+    .karussell-eintrag {
+        width: 28.8%;                           /* 343px von 1190px */
+    }
+    .karussell-eintrag[data-position="mitte"] {
+        width: 39%;                             /* 464px von 1190px */
+    }
+    .karussell-eintrag[data-position="links"] {
+        left: calc(50% - 35.6%);                /* 423.5px von 1190px */
+    }
+    .karussell-eintrag[data-position="rechts"] {
+        left: calc(50% + 35.6%);
+    }
+    .karussell-eintrag[data-position="weg-links"] {
+        left: calc(50% - 66.1%);                /* 786.5px von 1190px */
+    }
+    .karussell-eintrag[data-position="weg-rechts"] {
+        left: calc(50% + 66.1%);
+    }
+
+    .karussell-punkte {
+        gap: 16px;
+    }
+
+    .karussell-punkt {
+        width: 16px;
+        height: 16px;
+    }
+}
+
+/* Bewegung reduzieren: Bilder springen ohne Gleiten */
+@media (prefers-reduced-motion: reduce) {
+    .karussell-eintrag {
         transition: none;
     }
 }

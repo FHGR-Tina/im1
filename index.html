@@ -128,8 +128,12 @@
         <!-- Text zuerst im HTML, weil er wichtiger ist (Mobile steht er auch oben).
              Auf Desktop stellen wir das Bild per CSS nach links. -->
         <div class="hero-text">
+            <!-- hgroup = gruppiert Überschrift + Untertitel. So stehen die beiden ohne Abstand zusammen,
+                 der Fliesstext darunter bekommt per CSS seinen eigenen Abstand -->
+            <hgroup class="hero-titel">
             <p class="akzent">meine Lieblingskamera</p> <!-- Handschrift-Stil aus fonts.css -->
             <h1 id="hero-titel">Fujifilm X100VI</h1> <!-- h1 = wichtigster Titel, nur einmal pro Seite. Grossbuchstaben macht das CSS -->
+            </hgroup>
             <p>Kompakt, stilvoll und mit analogem Flair: Das ist die Fujifilm X100VI – meine ständige Begleiterin. Ob beim Wandern, auf Reisen oder im Alltag: Sie ist fast immer dabei und hält schöne Momente so fest, wie sie wirklich waren.</p>
         </div>
 
@@ -138,7 +142,7 @@
             <!-- img = Bild. src = Pfad zur Datei.
                  alt = Alternativtext: wird vorgelesen oder angezeigt, wenn das Bild nicht lädt. Pflicht!
                  width/height = Originalgrösse; so reserviert der Browser schon Platz, bevor das Bild geladen ist (kein Springen der Seite) -->
-            <img src="./img/home/kamera-x100vi.png" alt="Die Fujifilm X100VI in Silber, schräg von vorne fotografiert" width="626" height="479">
+            <img src="./img/home/kamera-x100vi.png" alt="Die Fujifilm X100VI in Silber, schräg von vorne fotografiert" width="720" height="720">
             <figcaption class="akzent">fast immer dabei!</figcaption>
         </figure>
     </section>
@@ -152,7 +156,7 @@
             <h2 id="warum-titel">
                 Warum sie
                 <!-- alt="" (leer) = rein dekoratives Bild, Screenreader ignorieren es -->
-                <img class="stern" src="./img/icons/stern.svg" alt="" width="24" height="24">
+                <svg class="stern" aria-hidden="true"><use href="#stern"></use></svg> <!-- Stern-Vorlage von oben; aria-hidden = Dekoration, Screenreader ignorieren es -->
             </h2>
             <p class="akzent">drei gute Gründe</p>
         </hgroup>
@@ -190,7 +194,7 @@
         <hgroup class="section-titel">
             <h2 id="bilder-titel">
                 Meine Bilder
-                <img class="stern" src="./img/icons/stern.svg" alt="" width="24" height="24">
+                <svg class="stern" aria-hidden="true"><use href="#stern"></use></svg>
             </h2>
             <p class="akzent">die Welt durch meine Linse</p>
         </hgroup>
@@ -201,12 +205,16 @@
 
             <!-- Pfeil-Buttons: lösen eine Aktion aus → button, nicht a -->
             <button class="karussell-pfeil karussell-zurueck" type="button" aria-label="Vorheriges Bild">
-                <span aria-hidden="true">‹</span> <!-- Platzhalter-Zeichen, Icon folgt per CSS -->
+                <!-- Grafik aus img/icons/pfeil-button-*.svg, Farben kommen per CSS aus den Variablen -->
+                <svg class="karussell-pfeil-grafik" viewBox="0 0 69 69" aria-hidden="true">
+                    <circle cx="34.5" cy="34.5" r="33.5"/>                 <!-- runder Button -->
+                    <path d="M41 16L23 34L41 52"/>                         <!-- Pfeil nach links (rechts: per CSS gespiegelt) -->
+                </svg>
             </button>
 
             <!-- ol = geordnete Liste: die Reihenfolge der Bilder ist wichtig -->
             <ol class="karussell-liste">
-                <li class="karussell-eintrag">
+                <li class="karussell-eintrag" data-position="links">
                     <figure>
                         <img src="./img/home/karussell-butter-rock.jpg" alt="Weisse Kreidefelsen an der Küste, davor türkisfarbenes Meer" width="464" height="509">
                         <figcaption>
@@ -216,7 +224,7 @@
                     </figure>
                 </li>
                 <!-- class="ist-aktiv" = das Bild, das gerade in der Mitte gross angezeigt wird. JavaScript verschiebt diese Klasse später -->
-                <li class="karussell-eintrag ist-aktiv">
+                <li class="karussell-eintrag" data-position="mitte">
                     <figure>
                         <img src="./img/home/karussell-big-ben.jpg" alt="Big Ben in London bei Nacht, beleuchtet, mit Lichtspuren von Autos" width="464" height="509">
                         <figcaption>
@@ -225,7 +233,7 @@
                         </figcaption>
                     </figure>
                 </li>
-                <li class="karussell-eintrag">
+                <li class="karussell-eintrag" data-position="rechts">
                     <figure>
                         <img src="./img/home/karussell-pilatus.jpg" alt="Grüner Berghang, der in eine dichte weisse Nebelwand übergeht" width="464" height="509">
                         <figcaption>
@@ -234,7 +242,7 @@
                         </figcaption>
                     </figure>
                 </li>
-                <li class="karussell-eintrag">
+                <li class="karussell-eintrag" data-position="weg-rechts">
                     <figure>
                         <img src="./img/home/karussell-velo.jpg" alt="Zwei Velofahrerinnen auf einem roten Veloweg, im Hintergrund ein weisses Hotel" width="464" height="509">
                         <figcaption>
@@ -243,7 +251,7 @@
                         </figcaption>
                     </figure>
                 </li>
-                <li class="karussell-eintrag">
+                <li class="karussell-eintrag" data-position="weg-links">
                     <figure>
                         <img src="./img/home/karussell-strand.jpg" alt="Frau auf einem Sandweg zu einem türkisblauen Meer mit Felsinseln" width="464" height="509">
                         <figcaption>
@@ -255,7 +263,10 @@
             </ol>
 
             <button class="karussell-pfeil karussell-weiter" type="button" aria-label="Nächstes Bild">
-                <span aria-hidden="true">›</span>
+                <svg class="karussell-pfeil-grafik" viewBox="0 0 69 69" aria-hidden="true">
+                    <circle cx="34.5" cy="34.5" r="33.5"/>
+                    <path d="M41 16L23 34L41 52"/>
+                </svg>
             </button>
 
             <!-- Punkte unter dem Karussell: zeigen, welches Bild aktiv ist, und springen per Klick dorthin -->
@@ -287,16 +298,17 @@
 <footer class="footer"> <!-- footer = Fussbereich: z. B. Kontakt, Links, Copyright -->
 
     <div class="footer-marke">
-        <p class="footer-titel">
-            <strong>Mein Lieblingsobjekt</strong>
-            <img class="stern" src="./img/icons/stern.svg" alt="" width="24" height="24">
-        </p>
+        <!-- Titelzeile: Link + Stern nebeneinander (Flexbox im CSS) -->
+        <div class="footer-titelzeile">
+            <a class="footer-titel" href="./index.html">Mein Lieblingsobjekt</a> <!-- Link zur Startseite -->
+            <svg class="footer-stern" aria-hidden="true"><use href="#stern"></use></svg> <!-- gleiche Stern-Vorlage wie im Laufband -->
+        </div>
         <p>Fujifilm X100VI</p>
     </div>
 
     <!-- zweite Navigation, darum mit eigenem aria-label -->
     <nav class="footer-nav" aria-label="Seiten">
-        <p class="footer-titel"><strong>Seiten</strong></p>
+        <p class="footer-titel">Seiten</p>
         <ul>
             <li><a href="./index.html" aria-current="page">Startseite</a></li>
             <li><a href="./ueber-mich.html">Über mich</a></li>

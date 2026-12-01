@@ -14,9 +14,35 @@
      auf "dark", und das CSS ([data-theme="dark"]) tauscht dann die Farb-Variablen aus -->
 <body data-theme="light">
 
+<!-- ===== SVG-VORLAGE für den Stern (Erklärungen siehe index.html) ===== -->
+<svg hidden>
+    <symbol id="stern" viewBox="0 0 24 24">
+        <path d="M8.85,16.83L12,14.93l3.15,1.93l-0.82-3.6l2.78-2.4l-3.65-0.33L12,7.13L10.55,10.5L6.9,10.83l2.78,2.43L8.85,16.83ZM5.83,21l1.63-7.03L2,9.25L9.2,8.63L12,2l2.8,6.63L22,9.25l-5.45,4.72L18.18,21L12,17.27L5.83,21ZM12,12.25Z"/>
+    </symbol>
+</svg>
+
 <!-- ===== LAUFBAND OBEN (Dekoration, siehe index.html) ===== -->
 <div class="banner" aria-hidden="true">
-    <p class="banner-text">Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆</p>
+    <div class="banner-band">
+        <p class="banner-text">
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+        </p>
+        <p class="banner-text">
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+        </p>
+    </div>
 </div>
 
 <!-- ===== KOPFZEILE (aria-current="page" bei «Kontakt») ===== -->
@@ -24,9 +50,9 @@
     <nav class="nav" id="hauptnavigation" aria-label="Hauptnavigation">
         <a class="logo" href="./index.html">Fujifilm X100VI</a>   <!-- Logo: Name der Website, Link zur Startseite -->
         <ul class="nav-liste">
-            <li><a class="nav-link active" href="./index.html" aria-current="page">Startseite</a></li> <!-- Nur im Mobile ersichtlich -->
+            <li><a class="nav-link" href="./index.html">Startseite</a></li> <!-- Nur im Mobile ersichtlich -->
             <li><a class="nav-link" href="./ueber-mich.html">Über mich</a></li>
-            <li><a class="nav-link" href="./kontakt.html">Kontakt</a></li>
+            <li><a class="nav-link active" href="./kontakt.html" aria-current="page">Kontakt</a></li>
         </ul>
     </nav>
 
@@ -196,15 +222,15 @@
 <!-- ===== FUSSZEILE (aria-current bei «Kontakt») ===== -->
 <footer class="footer">
     <div class="footer-marke">
-        <p class="footer-titel">
-            <strong>Mein Lieblingsobjekt</strong>
-            <img class="stern" src="./img/icons/stern.svg" alt="" width="24" height="24">
-        </p>
+        <div class="footer-titelzeile">
+            <a class="footer-titel" href="./index.html">Mein Lieblingsobjekt</a>
+            <svg class="footer-stern" aria-hidden="true"><use href="#stern"></use></svg>
+        </div>
         <p>Fujifilm X100VI</p>
     </div>
 
     <nav class="footer-nav" aria-label="Seiten">
-        <p class="footer-titel"><strong>Seiten</strong></p>
+        <p class="footer-titel">Seiten</p>
         <ul>
             <li><a href="./index.html">Startseite</a></li>
             <li><a href="./ueber-mich.html">Über mich</a></li>
@@ -217,7 +243,26 @@
 
 <!-- ===== LAUFBAND UNTEN ===== -->
 <div class="banner" aria-hidden="true">
-    <p class="banner-text">Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆</p>
+    <div class="banner-band">
+        <p class="banner-text">
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+        </p>
+        <p class="banner-text">
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+        </p>
+    </div>
 </div>
 
 <!-- JavaScript am Ende des body (wie im Unterricht).
