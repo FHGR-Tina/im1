@@ -1,38 +1,23 @@
 /* =========================================================
    STYLE.CSS – eigenes Design
-   Das HTML bindet nur diese eine Datei ein. Die anderen CSS-Dateien
-   holt sie sich selbst per @import (so wie im Unterricht beim Museum-Projekt).
    ========================================================= */
-
-/* @import = lädt eine andere CSS-Datei in diese hinein.
-   Muss ganz oben in der Datei stehen, sonst ignoriert der Browser es.
-   Reihenfolge: zuerst Reset (alles auf null), dann Schriften, danach unser Design. */
-@import "resets.css";   /* Pfad relativ zu dieser Datei: beide liegen im Ordner css/ */
-@import "fonts.css";    /* Schriften, Schrift-Variablen und Textstile */
-
 
 /* =========================================================
    FARBEN
    Light Mode ist der Standard (:root). Der Dark Mode überschreibt
    nur die Werte, die sich ändern, und nur wenn am <body>-Tag
    das Attribut data-theme="dark" steht: <body data-theme="dark">
-   Das Attribut setzt später das JavaScript, wenn man auf den Umschalter klickt.
-   Weil alles auf der Seite im body steckt, erben alle Elemente die neuen Farben.
-
-   Wichtig: CSS liest von oben nach unten. Steht dieselbe Variable
-   zweimal im SELBEN Block, gewinnt immer der untere Wert. Darum
-   brauchen Light und Dark getrennte Blöcke mit eigener Bedingung.
    ========================================================= */
 
 /* --- Light Mode (Standard) --- */
 :root {
     --color-bg-1: #f9f2eb;                      /* Hintergrund 1: Creme, Haupthintergrund */
-    --color-bg-2: #edd8c5;                      /* Hintergrund 2: Beige, z. B. Karten, Footer */
-    --color-bg-3: #eac9d0;                      /* Hintergrund 3: Rosa, z. B. Navigation, «Meine Bilder» */
+    --color-bg-2: #edd8c5;                      /* Hintergrund 2: Beige */
+    --color-bg-3: #eac9d0;                      /* Hintergrund 3: Rosa */
     --color-button: #5d222a;                    /* Button-Hintergrund: Bordeaux */
-    --color-card-akzent: var(--color-bg-2);     /* Karten: verweist auf eine andere Variable */
+    --color-card-akzent: var(--color-bg-2);     /* Karten */
     --color-error: #b42318;                     /* Fehlermeldungen im Formular */
-    --color-primary: #321114;                   /* Primär: Textfarbe (fast schwarzes Braun) */
+    --color-primary: #321114;                   /* Primär: Textfarbe */
     --color-text-akzent: var(--color-primary);  /* Text auf Akzent-Karten */
 }
 
@@ -54,34 +39,117 @@
 /* =========================================================
    ABSTÄNDE & RADIEN
    Mobile First: zuerst die Mobile-Werte als Standard,
-   ab 1024px (64rem) überschreiben die Desktop-Werte sie.
+   ab 1512px überschreiben die Desktop-Werte sie.
    Gleicher Breakpoint wie in fonts.css, damit alles zusammen umspringt.
    ========================================================= */
 
 /* --- Mobile (Standard) --- */
 :root {
-    --space-xs: 0.5rem;         /*  8px */
-    --space-s: 0.75rem;         /* 12px */
-    --space-m: 1rem;            /* 16px */
-    --space-gutter: 1rem;       /* 16px – Abstand zwischen Spalten/Karten */
-    --space-l: 1.5rem;          /* 24px */
-    --space-margin: 1.25rem;    /* 20px – Seitenrand links/rechts */
-    --space-xl: 3rem;           /* 48px – Abstand zwischen Sections */
+    --space-xs: 8px;
+    --space-s: 12px;
+    --space-m: 16px;
+    --space-gutter: 16px;       /* Abstand zwischen Spalten/Karten */
+    --space-l: 24px;
+    --space-margin: 20px;       /* Seitenrand links/rechts */
+    --space-xl: 48px;           /* Abstand zwischen Sections */
 
-    /* Radien sind auf beiden Geräten gleich, darum nur hier */
-    --radius-card: 1.875rem;    /* 30px – abgerundete Ecken der Karten */
-    --radius-pill: 62.4375rem;  /* sehr gross → ergibt eine Pillenform (z. B. Buttons, Navigation) */
+    /* Radien sind auf beiden Geräten gleich */
+    --radius-card: 30px;        /* abgerundete Ecken der Karten */
+    --radius-pill: 999px;       /* ergibt eine Pillenform (z. B. Buttons, Navigation) */
 }
 
-/* --- Desktop (ab 1024px) --- */
-@media (min-width: 64rem) {
+/* --- Desktop (ab 1512) --- */
+@media (min-width: 1512px) {
     :root {
-        --space-xs: 0.5rem;     /*  8px */
-        --space-s: 1rem;        /* 16px */
-        --space-m: 1.5rem;      /* 24px */
-        --space-gutter: 1.25rem;/* 20px */
-        --space-l: 2rem;        /* 32px */
-        --space-margin: 2.5rem; /* 40px */
-        --space-xl: 4rem;       /* 64px */
+        --space-xs: 8px;
+        --space-s: 16px;
+        --space-m: 24px;
+        --space-gutter: 20px;
+        --space-l: 32px;
+        --space-margin: 40px;
+        --space-xl: 64px;
     }
+}
+
+
+/* =========================================================
+   LAUFBAND (Banner oben und unten)
+   ========================================================= */
+
+.banner {
+    overflow: hidden;                           /* alles, was über den Rand hinausragt, wird abgeschnitten */
+    background-color: var(--color-button);      /* Bordeaux (Dark Mode: Rosa) */
+    color: var(--color-bg-1);                   /* Creme (Dark Mode: Dunkelbraun) – auch der Stern übernimmt diese Farbe */
+
+    /* --- das bewegte Band --- */
+    .banner-band {
+        display: flex;                          /* Original nebeneinander statt untereinander */
+        width: max-content;                     /* so breit wie der ganze Inhalt, nicht nur so breit wie das Fenster */
+        animation: laufband 40s linear infinite;/* Animation «laufband»: 40 Sekunden pro Durchgang,
+                                                   Keyframes linear = immer gleich schnell, infinite = endlos wiederholen */
+    }
+
+    /* --- Original --- */
+    .banner-text {
+        display: flex;                          /* die Einträge in einer Reihe */
+        gap: var(--space-s);                    /* Abstand zwischen den Einträgen */
+        padding-right: var(--space-s);          /* gleicher Abstand auch nach dem letzten Eintrag, damit der Übergang zur Kopie gleichmässig ist */
+    }
+
+    /* --- ein Eintrag: Stern + Text --- */
+    .banner-eintrag {
+        display: flex;
+        align-items: center;                    /* Stern und Text vertikal mittig zueinander */
+        gap: var(--space-s);                    /* Abstand zwischen Stern und Text */
+        padding-block: 6px;                     /* oben und unten → ergibt die Höhe des Bands */
+        font-family: var(--font-family-text);   /* DM Sans */
+        font-size: var(--font-h4);              /* 18px Mobile, 24px Desktop (Variable aus fonts.css) */
+        font-weight: 900;                       /* Black */
+        line-height: 1;
+        text-transform: uppercase;              /* GROSSBUCHSTABEN, im HTML bleibt der Text normal geschrieben */
+        white-space: nowrap;                    /* nie umbrechen, alles bleibt auf einer Zeile */
+    }
+
+    /* --- der Stern ---
+       Das SVG steht direkt im HTML (<svg><use href="#stern">), darum kann CSS seine Farbe setzen.
+       fill = Füllfarbe einer SVG-Form (bei Text wäre es color). */
+    .banner-stern {
+        flex-shrink: 0;                         /* der Stern darf nie zusammengedrückt werden */
+        width: 0.9em;                           /* em = relativ zur Schriftgrösse: der Stern wächst mit dem Text mit */
+        height: 0.9em;
+        fill: var(--color-bg-1);                /* gleiche Variable wie die Schrift: Creme im Light Mode, Dunkelbraun im Dark Mode.
+                                                   Kein extra Dark-Mode-Code nötig: Die Variable ändert sich, der Stern automatisch mit. */
+    }
+}
+
+/* @keyframes = beschreibt die Animation von Anfang (from) bis Ende (to).
+   -50% = um die Hälfte der eigenen Breite nach links, also genau um die Länge des Originals.
+   Danach springt die Animation zurück auf 0. Weil dort die gleiche Kopie steht, sieht man den Sprung nicht. */
+@keyframes laufband {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Barrierefreiheit: Bei «Bewegung reduzieren» ein bleibt das Laufband stehen. */
+@media (prefers-reduced-motion: reduce) {
+    .banner .banner-band {
+        animation: none;
+    }
+}
+
+
+/* =========================================================
+   SVG-VORLAGE (Stern-Symbol ganz oben im body) ausblenden
+   Das Attribut hidden blendet normale HTML-Elemente aus, bei <svg> aber nicht
+   zuverlässig. Ohne Grösse ist ein SVG standardmässig 300 × 150 px gross
+   und schiebt so alles darunter nach unten.
+   display: none = Element wird gar nicht angezeigt und braucht keinen Platz.
+   Die Sterne funktionieren trotzdem: <use> holt sich nur die Form aus der Vorlage.
+   ========================================================= */
+svg[hidden] {                                   /* [hidden] = Attribut-Selektor: nur SVGs mit dem Attribut hidden */
+    display: none;
 }

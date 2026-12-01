@@ -1,16 +1,10 @@
 /* =========================================================
-   FONTS.CSS – alles, was mit Schrift zu tun hat
-   Aufbau in 3 Teilen:
-   1. @font-face   → Schriftdateien laden
-   2. Variablen    → Schriftfamilien und -grössen (wie die Textstile in Figma)
-   3. Textstile    → Variablen den HTML-Tags zuweisen
+   FONTS.CSS – Schriften
    ========================================================= */
 
 
 /* =========================================================
-   1. SCHRIFTEN LADEN (@font-face)
-   Mit @font-face sagt man dem Browser: «Es gibt eine Schrift mit diesem Namen,
-   und die Datei liegt hier.» Für jede Strichstärke braucht es einen eigenen Block.
+   1. Schriftdateien laden (@font-face)
    ========================================================= */
 
 /* --- Lilita One: Titel (H1–H3) --- */
@@ -19,15 +13,12 @@
     src: url("../fonts/LilitaOne-Regular.ttf") format("truetype"); /* Pfad zur Datei; "../" = einen Ordner hoch, da diese Datei in css/ liegt. .ttf = Format "truetype" */
     font-weight: 400;                                            /* Strichstärke dieser Datei (400 = normal) */
     font-style: normal;                                          /* nicht kursiv */
-    font-display: swap;                                          /* zuerst Ersatzschrift zeigen, dann austauschen, sobald geladen (Text ist nie unsichtbar) */
+    font-display: swap;
 }
 
 /* --- DM Sans: Fliesstext, H4 ---
-   Das ist eine VARIABLE SCHRIFT: Eine einzige Datei enthält alle Strichstärken.
-   Statt einem Block pro Stärke (400, 700, 900) braucht es nur einen Block
-   mit einem Bereich: "font-weight: 100 1000" = alle Stärken von 100 bis 1000.
-   Im Dateinamen steht, was variabel ist: "wght" = weight (Stärke),
-   "opsz" = optical size (Feinheiten passen sich automatisch der Schriftgrösse an). */
+   Variable Schrift -> alle Schriftschnitte in einer Datei (Im Dateinamen: "wght" = weight (Stärke), "opsz" = optical size (Feinheiten passen sich automatisch der Schriftgrösse an))
+   mit einem Bereich: "font-weight: 100 1000" = alle Stärken von 100 bis 1000. */
 @font-face {
     font-family: "DM Sans";
     src: url("../fonts/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
@@ -36,8 +27,7 @@
     font-display: swap;
 }
 
-/* Kursive Variante: gleicher Name, aber font-style: italic.
-   Der Browser nimmt diese Datei automatisch, wenn Text kursiv sein soll (z. B. <em>). */
+/* Kursive Variante DM Sans -> font-style: italic. -> <em> */
 @font-face {
     font-family: "DM Sans";
     src: url("../fonts/DMSans-Italic-VariableFont_opsz,wght.ttf") format("truetype");
@@ -46,7 +36,7 @@
     font-display: swap;
 }
 
-/* --- Nothing You Could Do: Handschrift-Akzente («Accent» in Figma) --- */
+/* --- Nothing You Could Do: Handschrift-Akzente --- */
 @font-face {
     font-family: "Nothing You Could Do";
     src: url("../fonts/NothingYouCouldDo-Regular.ttf") format("truetype");
@@ -57,16 +47,13 @@
 
 
 /* =========================================================
-   2. VARIABLEN (Custom Properties)
-   :root = das oberste Element (<html>). Was hier steht, gilt auf der ganzen Seite.
+   2. VARIABLEN (Custom Properties) für Schriftfamilien und -grössen
+   :root = das oberste Element (<html>). -> giltet für ganze Seite
    Variablen beginnen mit "--" und werden mit var(--name) verwendet.
    Vorteil: Ändert sich das Design, ändert man nur hier einen Wert.
 
    «Mobile First»: Zuerst stehen die Mobile-Werte als Standard.
    Die Desktop-Werte überschreiben sie weiter unten nur auf grossen Bildschirmen.
-
-   rem = Vielfaches der Browser-Grundschrift (meist 16px). 1.5rem = 24px.
-   Vorteil gegenüber px: Vergrössert jemand die Schrift im Browser, wächst alles mit.
    ========================================================= */
 
 :root {
@@ -77,37 +64,34 @@
     --font-family-akzent: "Nothing You Could Do", cursive;
 
     /* --- Schriftgrössen Mobile (Standard) --- */
-    --font-h1: 2.5rem;        /* 40px */
-    --font-h2: 2.125rem;      /* 34px */
-    --font-h3: 1.5rem;        /* 24px */
-    --font-h4: 1.125rem;      /* 18px */
-    --font-text: 1.125rem;    /* 18px */
-    --font-akzent: 1.5rem;    /* 24px */
+    --font-h1: 40px;
+    --font-h2: 34px;
+    --font-h3: 24px;
+    --font-h4: 18px;
+    --font-text: 18px;
+    --font-akzent: 24px;
 
-    /* --- Zeilenabstände ---
-       Ohne Einheit = Vielfaches der Schriftgrösse (1.3 = 130 %). */
-    --line-height-titel: 1;   /* Titel: eng, wie in Figma (100 %) */
+    /* --- Zeilenabstände --- */
+    --line-height-titel: 1;   /* Titel: eng (100 %) */
     --line-height-text: 1.3;  /* Fliesstext: etwas Luft, damit er gut lesbar ist */
 }
 
 /* @media = Regel gilt nur, wenn die Bedingung stimmt.
-   min-width: 64rem = ab 1024px Bildschirmbreite → Desktop-Werte aus Figma */
-@media (min-width: 64rem) {
+   min-width: 1512px = ab 1512px Bildschirmbreite */
+@media (min-width: 1512px) {
     :root {
-        --font-h1: 7.5rem;    /* 120px */
-        --font-h2: 3.75rem;   /* 60px */
-        --font-h3: 2rem;      /* 32px */
-        --font-h4: 1.5rem;    /* 24px */
-        --font-text: 1.5rem;  /* 24px */
-        --font-akzent: 2rem;  /* 32px */
+        --font-h1: 120px;
+        --font-h2: 60px;
+        --font-h3: 32px;
+        --font-h4: 24px;
+        --font-text: 24px;
+        --font-akzent: 32px;
     }
 }
 
 
 /* =========================================================
-   3. TEXTSTILE – entsprechen den Textstilen in Figma
-   Die Regeln gelten direkt für die HTML-Tags. Im HTML muss man also
-   nichts mehr angeben: Jedes <h2> sieht automatisch aus wie «Heading 2».
+   3. TEXTSTILE –> Variablen den HTML-Tags zuweisen
    ========================================================= */
 
 /* «Paragraph»: Grundschrift für die ganze Seite.
@@ -128,7 +112,7 @@ h1 {
     text-transform: uppercase;              /* Grossbuchstaben per CSS: im HTML bleibt der Text normal geschrieben (besser für Screenreader) */
 }
 
-/* «Heading 2» – Section-Titel wie «Warum sie», «Meine Bilder» */
+/* «Heading 2» – Section-Titel */
 h2 {
     font-family: var(--font-family-titel);
     font-size: var(--font-h2);
@@ -137,7 +121,7 @@ h2 {
     text-transform: uppercase;
 }
 
-/* «Heading 3» – Kartentitel wie «40,2 MP» */
+/* «Heading 3» */
 h3 {
     font-family: var(--font-family-titel);
     font-size: var(--font-h3);
@@ -153,14 +137,13 @@ h4 {
     line-height: var(--line-height-titel);
 }
 
-/* «Paragraph bold» – <strong> = wichtiger Text, wird fett dargestellt */
+/* «Paragraph bold» – <strong> = Text wird fett */
 strong,
 b {
     font-weight: 700;
 }
 
 /* «Accent» – Handschrift wie «meine Lieblingskamera».
-   Es gibt kein eigenes HTML-Tag dafür, darum eine Klasse.
    Verwendung im HTML: <p class="akzent">meine Lieblingskamera</p> */
 .akzent {
     font-family: var(--font-family-akzent);

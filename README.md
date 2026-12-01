@@ -66,7 +66,7 @@ Werden Schriften direkt von Google geladen, wird die IP-Adresse der Besucher:inn
 - **PNG** wenn ein Bild einen transparenten Hintergrund braucht.
 - **SVG** für Icons: Vektorgrafik, bleibt in jeder Grösse scharf und lässt sich mit CSS einfärben.
 
-## Schriften (aus dem Figma)
+## Schriften
 
 | Verwendung              | Schrift              |
 |-------------------------|----------------------|

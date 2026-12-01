@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- passt sich der Bildschirmbreite an -->
     <meta name="description" content="Kennst du einen Ort, den ich fotografieren soll? Schick mir deinen Vorschlag."> <!-- Beschreibung für Suchmaschinen -->
     <title>Kontakt – Mein Lieblingsobjekt</title> <!-- Titel im Browser-Tab -->
-    <!-- nur EINE CSS-Datei einbinden: style.css holt resets.css und fonts.css selbst per @import -->
-    <link rel="stylesheet" href="./css/style.css">
+    <!-- CSS-Dateien: Reihenfolge ist wichtig! Spätere Dateien können frühere überschreiben -->
+    <link rel="stylesheet" href="./css/resets.css"> <!-- 1. setzt Browser-Standardabstände zurück -->
+    <link rel="stylesheet" href="./css/fonts.css">  <!-- 2. Schriften, Schrift-Variablen und Textstile -->
+    <link rel="stylesheet" href="./css/style.css">  <!-- 3. eigenes Design, kommt zuletzt -->
 </head>
 <!-- data-theme="light" = aktuelles Farbschema. Das JavaScript setzt es beim Klick auf den Umschalter
      auf "dark", und das CSS ([data-theme="dark"]) tauscht dann die Farb-Variablen aus -->
@@ -19,13 +21,12 @@
 
 <!-- ===== KOPFZEILE (aria-current="page" bei «Kontakt») ===== -->
 <header class="header">
-    <a class="logo" href="./index.html">Fujifilm X100VI</a>
-
     <nav class="nav" id="hauptnavigation" aria-label="Hauptnavigation">
+        <a class="logo" href="./index.html">Fujifilm X100VI</a>   <!-- Logo: Name der Website, Link zur Startseite -->
         <ul class="nav-liste">
-            <li><a class="nav-link" href="./index.html">Startseite</a></li>
+            <li><a class="nav-link active" href="./index.html" aria-current="page">Startseite</a></li> <!-- Nur im Mobile ersichtlich -->
             <li><a class="nav-link" href="./ueber-mich.html">Über mich</a></li>
-            <li><a class="nav-link active" href="./kontakt.html" aria-current="page">Kontakt</a></li>
+            <li><a class="nav-link" href="./kontakt.html">Kontakt</a></li>
         </ul>
     </nav>
 

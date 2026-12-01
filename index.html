@@ -3,24 +3,72 @@
 <head> <!-- Kopfbereich: Infos für Browser & Suchmaschinen, wird NICHT auf der Seite angezeigt -->
     <meta charset="UTF-8"> <!-- Zeichensatz, damit ä, ö, ü, é usw. korrekt dargestellt werden -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Seite passt sich der Bildschirmbreite an (wichtig fürs Handy) -->
-    <meta name="description" content="Meine Lieblingskamera, die Fujifilm X100VI: warum ich sie liebe und welche Bilder damit entstanden sind."> <!-- Text, den Google in den Suchergebnissen anzeigen kann -->
-    <title>Fujifilm X100VI – Mein Lieblingsobjekt</title> <!-- steht oben im Browser-Tab -->
-    <!-- nur EINE CSS-Datei einbinden: style.css holt resets.css und fonts.css selbst per @import -->
-    <link rel="stylesheet" href="./css/style.css">
+    <meta name="description" content="Mein Lieblingsobjekt: Fujifilm X100VI"> <!-- Text, den Google in den Suchergebnissen anzeigen kann -->
+    <title>Mein Lieblingsobjekt: Fujifilm X100VI</title> <!-- steht oben im Browser-Tab -->
+    <!-- CSS-Dateien: Reihenfolge ist wichtig! Spätere Dateien können frühere überschreiben -->
+    <link rel="stylesheet" href="./css/resets.css"> <!-- 1. setzt Browser-Standardabstände zurück -->
+    <link rel="stylesheet" href="./css/fonts.css">  <!-- 2. Schriften, Schrift-Variablen und Textstile -->
+    <link rel="stylesheet" href="./css/style.css">  <!-- 3. eigenes Design, kommt zuletzt -->
 </head>
 <!-- data-theme="light" = aktuelles Farbschema. Das JavaScript setzt es beim Klick auf den Umschalter
      auf "dark", und das CSS ([data-theme="dark"]) tauscht dann die Farb-Variablen aus -->
 <body data-theme="light">
 
 <!-- =========================================================
+     SVG-ICONS (unsichtbare Vorlage)
+     Hier wird der Stern EINMAL definiert und kann danach beliebig oft verwendet werden.
+     Warum nicht <img src="stern.svg">? Ein <img> ist für CSS eine geschlossene Box:
+     Man kann seine Farbe nicht ändern. Steht das SVG direkt im HTML, kann das CSS
+     die Füllfarbe (fill) mit unseren Farb-Variablen setzen, auch im Dark Mode.
+     Die Form (path) ist aus img/icons/stern.svg kopiert.
+
+     svg     = Vektorgrafik direkt im HTML
+     hidden  = die Vorlage selbst wird nicht angezeigt
+     symbol  = eine wiederverwendbare Grafik mit eigener id
+     viewBox = Koordinatensystem der Zeichnung (x, y, Breite, Höhe), hier 24 × 24
+     path d  = die Form des Sterns als Zeichenanweisungen
+     ========================================================= -->
+<svg hidden>
+    <symbol id="stern" viewBox="0 0 24 24">
+        <path d="M8.85,16.83L12,14.93l3.15,1.93l-0.82-3.6l2.78-2.4l-3.65-0.33L12,7.13L10.55,10.5L6.9,10.83l2.78,2.43L8.85,16.83ZM5.83,21l1.63-7.03L2,9.25L9.2,8.63L12,2l2.8,6.63L22,9.25l-5.45,4.72L18.18,21L12,17.27L5.83,21ZM12,12.25Z"/>
+    </symbol>
+</svg>
+
+<!-- =========================================================
      LAUFBAND OBEN
      Reine Dekoration. aria-hidden="true" = Screenreader (Vorleseprogramme für
      blinde Menschen) überspringen diesen Bereich, sonst würden sie den Text
-     immer wieder vorlesen. Der Text steht mehrfach da, damit er später beim
-     Bewegen (Animation per CSS) lückenlos weiterläuft.
+     immer wieder vorlesen.
      ========================================================= -->
 <div class="banner" aria-hidden="true"> <!-- div = neutraler Container ohne Bedeutung; class = Name, über den wir ihn im CSS ansprechen -->
-    <p class="banner-text">Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆</p>
+    <!-- banner-band = der Streifen, der sich bewegt. Er enthält den Text ZWEIMAL genau gleich:
+         Die Animation schiebt das Band um die Hälfte nach links. Dann steht die Kopie genau dort,
+         wo das Original begonnen hat, und die Animation springt unsichtbar zurück an den Anfang. -->
+    <div class="banner-band">
+        <!-- Original: 7 Einträge, damit das Band auch auf breiten Bildschirmen länger ist als das Fenster -->
+        <p class="banner-text">
+            <!-- span = neutraler Container für ein kleines Stück INNERHALB einer Zeile
+                 Wie ein div ohne eigene Bedeutung, aber: div = Block (beginnt auf neuer Zeile, volle Breite),
+                 span = inline (bleibt im Textfluss). Hier fasst es Stern + Text zu einem Eintrag zusammen  -->
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+        </p>
+        <!-- Kopie: identisch mit dem Original -> Damit es flüssig läuft -->
+        <p class="banner-text">
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+        </p>
+    </div>
 </div>
 
 <!-- =========================================================
@@ -29,17 +77,10 @@
      ========================================================= -->
 <header class="header"> <!-- header = Kopfbereich der Seite (semantisches Tag: sagt, WAS der Inhalt ist) -->
 
-    <!-- Logo: Link zur Startseite. Bewusst "./index.html" statt nur "./": "./" funktioniert nur auf einem Server, beim direkten Öffnen der Datei zeigt der Browser sonst den Ordnerinhalt -->
-    <a class="logo" href="./index.html">Fujifilm X100VI</a>
-
-    <!-- nav = Hauptnavigation. aria-label gibt ihr einen Namen, weil es auf der Seite
-         zwei Navigationen gibt (oben und im Footer). id = eindeutiger Name, nur einmal pro Seite erlaubt -->
     <nav class="nav" id="hauptnavigation" aria-label="Hauptnavigation">
-        <ul class="nav-liste"> <!-- ul = ungeordnete Liste; Navigationen sind eine Liste von Links -->
-            <!-- Aktuelle Seite doppelt markiert:
-                 class="active" = fürs CSS (hervorheben, wie im Unterricht)
-                 aria-current="page" = für Screenreader («aktuelle Seite») -->
-            <li><a class="nav-link active" href="./index.html" aria-current="page">Fujifilm X100VI</a></li>
+        <a class="logo" href="./index.html">Fujifilm X100VI</a>   <!-- Logo: Name der Website, Link zur Startseite -->
+        <ul class="nav-liste">
+            <li><a class="nav-link active" href="./index.html" aria-current="page">Startseite</a></li> <!-- Nur im Mobile ersichtlich -->
             <li><a class="nav-link" href="./ueber-mich.html">Über mich</a></li>
             <li><a class="nav-link" href="./kontakt.html">Kontakt</a></li>
         </ul>
@@ -259,7 +300,31 @@
 
 <!-- LAUFBAND UNTEN (gleich wie oben) -->
 <div class="banner" aria-hidden="true">
-    <p class="banner-text">Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆</p>
+    <!-- banner-band = der Streifen, der sich bewegt. Er enthält den Text ZWEIMAL genau gleich:
+         Die Animation schiebt das Band um die Hälfte nach links. Dann steht die Kopie genau dort,
+         wo das Original begonnen hat, und die Animation springt unsichtbar zurück an den Anfang. -->
+    <div class="banner-band">
+        <!-- Original: 7 Einträge, damit das Band auch auf breiten Bildschirmen länger ist als das Fenster -->
+        <p class="banner-text">
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+        </p>
+        <!-- Kopie: identisch mit dem Original -->
+        <p class="banner-text">
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+            <span class="banner-eintrag"><svg class="banner-stern"><use href="#stern"></use></svg>Mein Lieblingsobjekt</span>
+        </p>
+    </div>
 </div>
 
 <!-- JavaScript am Ende des body (wie im Unterricht).
