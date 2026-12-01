@@ -149,3 +149,38 @@ document.addEventListener("DOMContentLoaded", () => {
     // Start: Positionen einmal setzen
     zeigeBild(aktiv);
 });
+
+
+// =========================================================
+// DREH-KARTEN («Mehr über mich»)
+// Desktop dreht die Karten mit CSS :hover.
+// Hier: Antippen auf dem Handy und Bedienung mit der Tastatur.
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+
+    const karten = document.querySelectorAll(".dreh-karte");
+    if (karten.length === 0) return;            // keine Karten auf dieser Seite → nichts tun
+
+    // matchMedia prüft eine Media Query in JavaScript (wie @media im CSS).
+    // (hover: hover) = Gerät hat eine Maus. Dann dreht schon das CSS beim Hovern.
+    const hatMaus = window.matchMedia("(hover: hover)").matches;
+
+    karten.forEach((karte) => {
+
+        // Antippen (nur ohne Maus, sonst würde Klick + Hover sich in die Quere kommen)
+        karte.addEventListener("click", () => {
+            if (!hatMaus) {                     // ! = «nicht»
+                // classList.toggle = Klasse hinzufügen, wenn sie fehlt, sonst entfernen → Karte dreht hin und zurück
+                karte.classList.toggle("ist-gedreht");
+            }
+        });
+
+        // Tastatur: Enter oder Leertaste dreht die Karte (sie ist dank tabindex="0" erreichbar)
+        karte.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {   // || = «oder»
+                event.preventDefault();         // verhindert, dass die Leertaste die Seite nach unten scrollt
+                karte.classList.toggle("ist-gedreht");
+            }
+        });
+    });
+});

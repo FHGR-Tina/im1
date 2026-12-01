@@ -253,7 +253,7 @@ body {
 }
 
 /* Desktop: Links anzeigen, Menü-Button ausblenden */
-@media (min-width: 1024px) {
+@media (min-width: 1512px) {
     .header {
         gap: var(--space-l);
 
@@ -496,7 +496,7 @@ body {
 }
 
 /* Desktop: 3-Spalten-Raster */
-@media (min-width: 1024px) {
+@media (min-width: 1512px) {
     .footer {
         grid-template-columns: repeat(3, 1fr);  /* 3 Spalten, jede 1fr = ein gleich grosser Teil des Platzes */
         column-gap: var(--space-gutter);        /* 20px zwischen den Spalten (wie im Figma) */
@@ -568,7 +568,7 @@ body {
 }
 
 /* Desktop: zwei Spalten nebeneinander */
-@media (min-width: 1024px) {
+@media (min-width: 1512px) {
     .hero {
         flex-direction: row;                    /* nebeneinander */
         align-items: center;                    /* vertikal mittig */
@@ -621,8 +621,9 @@ body {
     }
 
     .stern {
-        width: 44px;                            /* Mobile: Grösse aus Figma */
-        height: 44px;
+        width: 0.9em;                           /* em = relativ zur Schriftgrösse des h2: der Stern ist immer 90 % so gross
+                                                   wie der Text (Figma: 109px bei 120px Schrift) → passt bei jeder Bildschirmbreite */
+        height: 0.9em;
         flex-shrink: 0;
         fill: var(--color-primary);             /* Textfarbe → wechselt im Dark Mode mit */
     }
@@ -633,13 +634,8 @@ body {
     }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1512px) {
     .section-titel {
-        .stern {
-            width: 109px;                       /* Desktop: Grösse aus Figma */
-            height: 109px;
-        }
-
         .akzent {
             margin-top: -16px;
         }
@@ -691,7 +687,7 @@ body {
     }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1512px) {
     .warum {
         gap: var(--space-xl);                   /* Desktop: 64px zwischen Titel und Karten */
     }
@@ -890,7 +886,7 @@ body {
 }
 
 /* --- Desktop --- */
-@media (min-width: 1024px) {
+@media (min-width: 1512px) {
     .bilder {
         gap: var(--space-xl);
         padding: var(--space-xl) var(--space-margin);   /* Desktop: normaler Seitenrand */
@@ -944,5 +940,518 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .karussell-eintrag {
         transition: none;
+    }
+}
+
+
+/* =========================================================
+   BUTTON (wiederverwendbar: «Schreib mir», «Absenden», «Schliessen»)
+   Zwei Zustände aus Figma:
+   Standard = gefüllt (Bordeaux), Text hell
+   Hover    = nur Umrandung, Text Bordeaux
+   ========================================================= */
+.button {
+    display: inline-flex;                       /* inline = nur so breit wie der Inhalt; flex = Text und Pfeil nebeneinander */
+    align-items: center;
+    gap: 12px;                                  /* Abstand Text ↔ Pfeil (aus Figma) */
+    padding: 15px 20px;                         /* oben/unten | links/rechts (aus Figma) */
+    border: 2px solid var(--color-button);      /* Rahmen in Button-Farbe, damit der Button beim Hover gleich gross bleibt */
+    border-radius: var(--radius-pill);          /* Pillenform */
+    background-color: var(--color-button);      /* Bordeaux (Dark Mode: Rosa) */
+    color: var(--color-bg-1);                   /* Creme (Dark Mode: Dunkelbraun) */
+    font-family: var(--font-family-text);       /* DM Sans – nötig, weil <button> die Schrift sonst nicht erbt */
+    font-size: var(--font-text);
+    font-weight: 700;                           /* «Paragraph bold» */
+    text-decoration: none;                      /* <a> nicht unterstreichen */
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    /* Pfeil: Farbe = currentColor (= Textfarbe des Buttons), wechselt also automatisch mit */
+    .button-pfeil {
+        width: 30px;                            /* Grösse aus Figma */
+        height: 25px;
+        flex-shrink: 0;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    &:hover {
+        background-color: transparent;          /* durchsichtig → nur noch der Rahmen ist sichtbar */
+        color: var(--color-button);
+    }
+
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+}
+
+
+/* =========================================================
+   CALL TO ACTION (Startseite: «Kennst du einen Ort …?»)
+   Alles zentriert, Titel im Stil Heading 2, darunter der Button.
+   ========================================================= */
+.cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;                        /* waagrecht zentriert */
+    gap: var(--space-l);                        /* Abstand Titel ↔ Button */
+    padding: var(--space-xl) var(--space-margin);
+    text-align: center;                         /* Text innerhalb der Zeilen zentriert */
+
+    h2 {
+        text-transform: none;                   /* in fonts.css sind h2 in Grossbuchstaben, hier im Figma aber normal geschrieben */
+    }
+}
+
+
+/* =========================================================
+   HILFSKLASSE: visuell versteckt
+   Text ist unsichtbar, wird aber von Screenreadern vorgelesen.
+   (display: none ginge nicht: dann würden ihn auch Screenreader ignorieren)
+   Verwendung: «Tina» im h1 auf der Seite «Über mich».
+   ========================================================= */
+.visuell-versteckt {
+    position: absolute;                         /* aus dem normalen Fluss nehmen, braucht keinen Platz */
+    width: 1px;
+    height: 1px;
+    overflow: hidden;                           /* alles ausserhalb von 1 × 1 px abschneiden */
+    clip-path: inset(50%);                      /* auch das letzte Pixel unsichtbar machen */
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   ÜBER MICH: INTRO-KARTE (oberste Section)
+   Mobile: alles untereinander, Polaroid zentriert unten
+   Desktop: Text links, Polaroid rechts
+   ========================================================= */
+.intro {
+    padding: var(--space-xl) var(--space-margin);
+}
+
+.intro-karte {
+    display: flex;
+    flex-direction: column;                     /* Mobile: untereinander */
+    gap: var(--space-m);
+    padding: var(--space-l);
+    background-color: var(--color-bg-2);        /* Beige (Dark Mode: Bordeaux) */
+    border-radius: var(--radius-card);
+}
+
+.intro-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);                        /* Abstand Titel ↔ Text ↔ Interessen */
+
+    /* «HOI, ICH BIN D’» – im Figma etwas eigene Grössen (36px / 130px) */
+    h1 {
+        font-size: 36px;
+    }
+}
+
+/* --- Namens-Kugeln T · I · N · A --- */
+.name-kugeln {
+    display: flex;                              /* Kugeln nebeneinander, auf einer neuen Zeile unter dem Text */
+    gap: 14px;
+    margin-top: -4px;                           /* rücken leicht an den Titel heran (wie im Figma) */
+    margin-left: 86px;                          /* beginnen etwas eingerückt (wie im Figma) */
+}
+
+.name-kugel {
+    display: flex;
+    align-items: center;                        /* Buchstabe vertikal … */
+    justify-content: center;                    /* … und waagrecht in der Mitte */
+    width: 42px;                                /* Mobile: Grösse aus Figma */
+    height: 42px;
+    border-radius: 50%;                         /* 50 % = Kreis */
+    /* radial-gradient = Farbverlauf in Kreisform: oben links hell → aussen dunkler. Das lässt den Kreis wie eine Kugel wirken.
+       Farben aus dem Figma (gleich in Light und Dark Mode) */
+    background: radial-gradient(circle at 40% 30%, #ffffff 0%, #f4ede5 55%, #dccfc2 100%);
+    /* Innenschatten: inset = Schatten INNERHALB der Form statt aussen.
+       Werte: x | y | Unschärfe | Farbe. Negativ = Schatten unten rechts, wo kein Licht hinkommt → Kugel wirkt runder.
+       em = relativ zur Schriftgrösse der Kugel, damit der Schatten auf Mobile und Desktop gleich wirkt */
+    box-shadow: inset -0.15em -0.2em 0.45em rgba(50, 17, 20, 0.18);
+    color: var(--color-text-akzent);            /* bleibt immer dunkel, auch im Dark Mode (Kugeln sind hell) */
+    font-size: 22px;                            /* Buchstaben in den Kugeln */
+    line-height: 1;
+}
+
+/* Jede Kugel leicht verschoben und gedreht (Werte aus Figma).
+   :nth-child(2) = das 2. Element. translateY in % = relativ zur eigenen Höhe → passt auf Mobile und Desktop */
+.name-kugel:nth-child(1) { transform: rotate(8deg); }
+.name-kugel:nth-child(2) { transform: translateY(16%) rotate(2deg); }
+.name-kugel:nth-child(3) { transform: translateY(3%) rotate(-10deg); }
+.name-kugel:nth-child(4) { transform: translateY(3%) rotate(-19deg); }
+
+/* --- Interessen als «Chips» (kleine Pillen) --- */
+.interessen {
+    display: flex;
+    flex-wrap: wrap;                            /* wrap = umbrechen, wenn die Zeile voll ist */
+    gap: var(--space-xs);
+    list-style: none;
+}
+
+.chip {
+    padding: var(--space-xs) var(--space-s);    /* oben/unten | links/rechts */
+    background-color: var(--color-button);      /* Bordeaux (Dark Mode: Rosa) */
+    color: var(--color-bg-1);                   /* Creme (Dark Mode: Dunkelbraun) */
+    border-radius: var(--radius-pill);
+    font-size: 17px;                            /* aus Figma */
+    line-height: 1.3;
+}
+
+/* --- Polaroid --- */
+.polaroid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-s);
+    align-self: center;                         /* Mobile: Polaroid in der Mitte der Karte */
+    width: 260px;                               /* Mobile: Breite aus Figma */
+    padding: 12px 20px 16px;                    /* weisser Rand: oben | links+rechts | unten */
+    background-color: var(--color-bg-1);        /* Polaroid-Rahmen: Creme (Dark Mode: Dunkelbraun) */
+    border-radius: 22px;
+
+    img {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 298 / 392;                /* Format aus Figma */
+        object-fit: cover;
+        border-radius: 22px;
+    }
+
+    figcaption {
+        font-size: 24px;                        /* «Das bin ich!» in Handschrift (Klasse akzent im HTML) */
+    }
+}
+
+@media (min-width: 1512px) {
+    .intro-karte {
+        flex-direction: row;                    /* Desktop: nebeneinander */
+        align-items: center;
+        gap: var(--space-gutter);
+    }
+
+    .intro-text {
+        flex: 1;                                /* Text nimmt den freien Platz, das Polaroid bleibt fest */
+
+        h1 {
+            font-size: 130px;
+        }
+
+        p {
+            max-width: 706px;                   /* Textbreite aus Figma (zwei Rasterspalten) */
+        }
+    }
+
+    .name-kugeln {
+        gap: 38px;
+        margin-top: -8px;
+        margin-left: 231px;
+    }
+
+    .name-kugel {
+        width: 112px;                           /* Desktop: Grösse aus Figma */
+        height: 112px;
+        font-size: var(--font-h2);              /* 60px */
+    }
+
+    .polaroid {
+        align-self: auto;
+        width: 354px;
+        padding: 16px 28px 20px;
+        border-radius: var(--radius-card);
+
+        img {
+            border-radius: var(--radius-card);
+        }
+
+        figcaption {
+            font-size: 32px;
+        }
+    }
+}
+
+
+/* =========================================================
+   ÜBER MICH: MEHR ÜBER MICH (drei Dreh-Karten)
+   Vorderseite = Text, Rückseite = Foto.
+   Desktop: Karte dreht sich beim Hovern (CSS :hover)
+   Mobile:  Karte dreht sich beim Antippen (JavaScript setzt die Klasse «ist-gedreht»)
+   ========================================================= */
+.mehr {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    padding: var(--space-xl) var(--space-margin);
+    background-color: var(--color-bg-3);        /* Rosa (Dark Mode: Weinrot) */
+}
+
+.dreh-karten {
+    display: grid;
+    gap: var(--space-gutter);
+    list-style: none;
+
+    li {
+        perspective: 1400px;                    /* perspective = 3D-Tiefe: je kleiner die Zahl, desto stärker wirkt die Drehung räumlich */
+    }
+}
+
+/* --- die Karte selbst: sie dreht sich --- */
+.dreh-karte {
+    position: relative;                         /* Bezugspunkt für Vorder- und Rückseite */
+    height: 239px;                              /* Mobile: Höhe aus Figma */
+    transform-style: preserve-3d;               /* Kinder bleiben im 3D-Raum (sonst wäre die Rückseite flach dahinter) */
+    transition: transform 0.6s ease;            /* Drehung dauert 0,6 Sekunden */
+    cursor: pointer;
+
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 4px;
+        border-radius: var(--radius-card);
+    }
+}
+
+/* gedreht: um 180 Grad um die senkrechte Achse (Y-Achse) → Rückseite zeigt nach vorne */
+.dreh-karte.ist-gedreht {
+    transform: rotateY(180deg);
+}
+
+/* Nur auf Geräten mit Maus (hover: hover): Drehen beim Darüberfahren.
+   Handys haben kein echtes Hover, dort übernimmt das Antippen. */
+@media (hover: hover) {
+    /* Hover auf dem li (das sich NICHT dreht), nicht auf der Karte selbst:
+       Während der Drehung ist die Karte kurz nur ein schmaler Strich. Die Maus wäre dann nicht mehr
+       «über» der Karte → sie würde zurückdrehen und wieder vor → Flackern.
+       Das li bleibt immer gleich gross, darum bleibt der Hover stabil. */
+    .dreh-karten li:hover .dreh-karte {
+        transform: rotateY(180deg);
+    }
+}
+
+/* --- beide Seiten liegen genau übereinander --- */
+.dreh-karte-vorne,
+.dreh-karte-hinten {
+    position: absolute;
+    inset: 0;                                   /* inset: 0 = oben, rechts, unten, links je 0 → füllt die ganze Karte */
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    backface-visibility: hidden;                /* die Rückseite eines Elements nicht zeigen → so sieht man immer nur eine Seite */
+}
+
+/* Vorderseite: Nummer, Titel, Text */
+.dreh-karte-vorne {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;                                  /* Abstand Titel ↔ Text (aus Figma) */
+    padding: var(--space-l);
+    background-color: var(--color-bg-1);        /* Creme (Dark Mode: Dunkelbraun) */
+    color: var(--color-primary);
+}
+
+.dreh-karte-nummer {
+    font-family: var(--font-family-titel);      /* Lilita One */
+    font-size: var(--font-h2);                  /* «01» im Stil Heading 2 */
+    line-height: 1;
+    margin-bottom: 13px;                        /* zusammen mit gap = 23px Abstand zum Titel (aus Figma) */
+}
+
+/* Rückseite: Foto, schon um 180 Grad gedreht. Dreht sich die Karte, steht es richtig herum vorne */
+.dreh-karte-hinten {
+    transform: rotateY(180deg);
+    background-color: var(--color-bg-2);        /* Platzhalterfarbe, solange das Bild lädt */
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;                      /* füllt die Karte, Ränder werden abgeschnitten */
+    }
+}
+
+/* Bildausschnitt für Karte 1 (Bungee) und 3 (SwissSkills) anpassen.
+   object-position = welcher Teil des Bildes sichtbar bleibt, wenn object-fit: cover abschneidet.
+   Werte: waagrecht | senkrecht. Senkrecht: 0% = oberer Rand sichtbar, 50% = Mitte (Standard), 100% = unterer Rand.
+   Kleinere Zahl → Bild rutscht nach unten (man sieht mehr von oben). Grössere Zahl → Bild rutscht nach oben.
+   :nth-child(1) = erstes li, :nth-child(3) = drittes li */
+/* Karte 1: Das Foto ist ein Querformat und passt in der Höhe genau in die Karte.
+   Darum gibt es oben/unten nichts abzuschneiden, und object-position allein bewirkt nichts.
+   Lösung: Bild etwas vergrössern (scale) und von oben her verankern (transform-origin) →
+   der obere Teil bleibt sichtbar, das Motiv rutscht nach unten.
+   Mehr nach unten: scale erhöhen (z. B. 1.3). Weniger: kleiner (z. B. 1.1). */
+.dreh-karten li:nth-child(1) .dreh-karte-hinten img {
+    transform: scale(1.2);
+    transform-origin: 50% 0%;                   /* waagrecht Mitte | senkrecht ganz oben */
+}
+
+/* Karte 3: Hochformat → hier funktioniert object-position. 30% = etwas tiefer als vorher (20%) → Bild rutscht leicht nach oben */
+.dreh-karten li:nth-child(3) .dreh-karte-hinten img {
+    object-position: 50% 30%;
+}
+
+@media (min-width: 1512px) {
+    .mehr {
+        gap: var(--space-xl);
+    }
+
+    .dreh-karten {
+        grid-template-columns: repeat(3, 1fr);  /* 3 Spalten, gleiches Raster wie auf der Startseite */
+    }
+
+    .dreh-karte {
+        height: 360px;                          /* Desktop: Höhe aus Figma */
+    }
+}
+
+/* Bewegung reduzieren: Karte wechselt ohne Drehbewegung */
+@media (prefers-reduced-motion: reduce) {
+    .dreh-karte {
+        transition: none;
+    }
+}
+
+
+/* =========================================================
+   ÜBER MICH: IMPRESSUM
+   Mobile: Kontaktangaben + Akkordeon untereinander, kein Bild (wie im Figma)
+   Desktop: Inhalt über 2 Spalten, Bild in der 3. Spalte
+   ========================================================= */
+.impressum {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);
+    padding: var(--space-xl) var(--space-margin);
+
+    /* Titel «IMPRESSUM»: gleiche Grösse wie die anderen Section-Titel, aber ohne Stern */
+    h2 {
+        font-size: var(--font-h1);
+    }
+}
+
+.impressum-inhalt {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-l);                        /* Abstand Kontaktkarte ↔ Akkordeon */
+}
+
+/* --- Kontaktangaben (beige Karte) --- */
+.kontaktangaben {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-l);
+    background-color: var(--color-bg-2);        /* Beige (Dark Mode: Bordeaux) */
+    border-radius: var(--radius-card);
+
+    address {
+        font-style: normal;                     /* <address> ist im Browser standardmässig kursiv → zurücksetzen */
+    }
+
+    a {
+        color: inherit;                         /* Linkfarbe wie der Text (statt Browser-Blau) */
+        text-underline-offset: 3px;             /* unterstrichen bleibt er, wie im Figma */
+    }
+}
+
+/* --- Akkordeon (aufklappbare Zeilen) --- */
+.rechtliches {
+    border-top: 2px solid var(--color-primary); /* Linie über der ersten Zeile */
+}
+
+.akkordeon {
+    border-bottom: 2px solid var(--color-primary);  /* Linie unter jeder Zeile */
+
+    /* summary = die Titelzeile, die man anklickt */
+    summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;         /* Titel links, Plus rechts */
+        gap: var(--space-m);
+        padding: var(--space-m) 40px var(--space-m) 0;  /* oben | rechts (Platz für das Plus) | unten | links */
+        list-style: none;                       /* das Standard-Dreieck ▶ des Browsers ausblenden */
+        cursor: pointer;
+
+        /* Plus-Zeichen aus zwei Balken: ::before = waagrecht, ::after = senkrecht (aus Figma: 24 × 3px) */
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;                 /* frei platzieren … */
+            top: calc(50% - 1.5px);             /* … vertikal mittig (halbe Balkenhöhe abziehen) … */
+            right: 0;                           /* … ganz rechts in der Zeile */
+            width: 24px;
+            height: 3px;
+            border-radius: 2px;
+            background-color: var(--color-primary);
+            transition: transform 0.3s ease;
+        }
+
+        &::after {
+            transform: rotate(90deg);           /* zweiter Balken um 90° gedreht = senkrecht → zusammen ein Plus */
+        }
+
+        &:hover h3 {
+            text-decoration: underline;         /* zeigt: anklickbar (gleich wie bei den Links) */
+            text-underline-offset: 6px;
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 4px;
+        }
+    }
+
+    /* Safari zeigt das Dreieck über einen eigenen Selektor, darum dort auch ausblenden */
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    /* [open] = Attribut, das der Browser setzt, wenn die Zeile offen ist.
+       Dann dreht sich der senkrechte Balken flach → aus dem Plus wird ein Minus */
+    &[open] summary::after {
+        transform: rotate(0deg);
+    }
+
+    /* Text in der geöffneten Zeile */
+    p {
+        padding: 0 var(--space-xl) var(--space-m) 0;   /* oben | rechts (Platz bis zum Plus) | unten | links */
+    }
+}
+
+/* Die Balken sind absolute positioniert → sie brauchen ein Element mit position: relative als Bezugspunkt */
+.akkordeon summary {
+    position: relative;
+}
+
+/* --- Bild: auf Mobile ausgeblendet (im Figma gibt es dort keins) --- */
+.impressum-bild {
+    display: none;
+}
+
+@media (min-width: 1512px) {
+    .impressum {
+        gap: var(--space-l);
+    }
+
+    .impressum-zeile {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);  /* gleiches 3-Spalten-Raster wie sonst */
+        gap: var(--space-gutter);
+    }
+
+    .impressum-inhalt {
+        grid-column: span 2;                    /* Inhalt über 2 Spalten */
+    }
+
+    .impressum-bild {
+        display: block;
+        width: 100%;
+        height: 100%;                           /* so hoch wie der Inhalt daneben (Grid streckt die Zelle) */
+        object-fit: cover;
+        border-radius: var(--radius-card);
     }
 }
