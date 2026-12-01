@@ -122,28 +122,37 @@ document.addEventListener("DOMContentLoaded", () => {
     // --- Klick auf ein Nachbarbild: dieses Bild in die Mitte holen ---
     eintraege.forEach((eintrag, i) => {
         eintrag.addEventListener("click", () => {
+            if (gewischt) return;               // nach einem Wischen keinen zusätzlichen Klick auslösen
             if (eintrag.dataset.position !== "mitte") {   // !== = ist NICHT gleich
                 zeigeBild(i);
             }
         });
     });
 
-    // --- Wischen auf dem Handy ---
+    // --- Wischen: mit dem Finger UND mit der Maus ---
+    // pointer… = «Zeiger»-Ereignisse. Sie funktionieren für Finger, Maus und Stift gleichzeitig.
     const liste = karussell.querySelector(".karussell-liste");
-    let startX = 0;                             // wo der Finger den Bildschirm berührt hat
+    let startX = 0;                             // wo der Finger / die Maus angefangen hat
+    let gewischt = false;                       // merkt sich, ob gerade gewischt wurde
 
-    // touchstart = Finger berührt den Bildschirm
-    liste.addEventListener("touchstart", (event) => {
-        startX = event.touches[0].clientX;      // waagrechte Position des Fingers merken
+    // pointerdown = Finger berührt den Bildschirm bzw. Maustaste wird gedrückt
+    liste.addEventListener("pointerdown", (event) => {
+        startX = event.clientX;                 // waagrechte Position merken
+        gewischt = false;
     });
 
-    // touchend = Finger wird losgelassen
-    liste.addEventListener("touchend", (event) => {
-        const endX = event.changedTouches[0].clientX;
-        const strecke = endX - startX;          // positiv = nach rechts gewischt, negativ = nach links
+    // pointerup = Finger wird losgelassen bzw. Maustaste losgelassen
+    liste.addEventListener("pointerup", (event) => {
+        const strecke = event.clientX - startX; // positiv = nach rechts gewischt, negativ = nach links
 
-        if (strecke < -50) zeigeBild(aktiv + 1);  // mehr als 50px nach links → nächstes Bild
-        if (strecke > 50) zeigeBild(aktiv - 1);   // mehr als 50px nach rechts → vorheriges Bild
+        if (strecke < -50) {                    // mehr als 50px nach links → nächstes Bild
+            zeigeBild(aktiv + 1);
+            gewischt = true;
+        }
+        if (strecke > 50) {                     // mehr als 50px nach rechts → vorheriges Bild
+            zeigeBild(aktiv - 1);
+            gewischt = true;
+        }
     });
 
     // Start: Positionen einmal setzen
@@ -270,9 +279,25 @@ document.addEventListener("DOMContentLoaded", () => {
     const menuButton = document.querySelector(".menu-button");
     if (!menuButton) return;
 
+    let schliessTimer;                          // merkt sich den laufenden setTimeout, damit man ihn abbrechen kann
+
     // Funktion: Menü öffnen (offen = true) oder schliessen (offen = false)
     function setzeMenue(offen) {
-        document.body.classList.toggle("menue-offen", offen);   // toggle mit 2. Wert: true = Klasse setzen, false = entfernen
+        const body = document.body;
+
+        if (offen) {
+            clearTimeout(schliessTimer);        // falls das Menü gerade am Schliessen war: abbrechen
+            body.classList.remove("menue-schliesst");
+            body.classList.add("menue-offen");  // CSS: Menü gleitet herein
+        } else if (body.classList.contains("menue-offen")) {   // nur schliessen, wenn es wirklich offen ist
+            // Zuerst die Klasse «menue-schliesst» setzen → CSS spielt die Animation «menue-raus» ab …
+            body.classList.add("menue-schliesst");
+            // … und erst nach 400 ms (Dauer der Animation) das Menü wirklich entfernen
+            schliessTimer = setTimeout(() => {
+                body.classList.remove("menue-offen", "menue-schliesst");
+            }, 400);
+        }
+
         menuButton.setAttribute("aria-expanded", offen ? "true" : "false");   // für Screenreader und fürs CSS (X)
         menuButton.setAttribute("aria-label", offen ? "Menü schliessen" : "Menü öffnen");
     }
@@ -281,6 +306,23 @@ document.addEventListener("DOMContentLoaded", () => {
     menuButton.addEventListener("click", () => {
         const istOffen = menuButton.getAttribute("aria-expanded") === "true";
         setzeMenue(!istOffen);                  // ! = umkehren: offen → zu, zu → offen
+    });
+
+    // Klick auf einen Link im offenen Menü: zuerst hinausgleiten, dann die neue Seite öffnen
+    const menueLinks = document.querySelectorAll(".nav-link, .header .logo");   // die drei Links + das Logo im Menü
+    menueLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+            if (!document.body.classList.contains("menue-offen")) return;   // Menü zu (z. B. Desktop) → normal weiter
+
+            event.preventDefault();             // Seitenwechsel kurz zurückhalten …
+            setzeMenue(false);                  // … Menü gleitet hinaus (0.4 s) …
+            // Neue Seite schon nach 150 ms anfordern, nicht erst am Ende der Animation (400 ms).
+            // Der Browser zeigt die alte Seite (mit dem hinausgleitenden Menü) so lange weiter,
+            // bis die neue Seite geladen ist → Laden und Animation laufen gleichzeitig.
+            setTimeout(() => {
+                window.location.href = link.href;
+            }, 150);
+        });
     });
 
     // Esc-Taste schliesst das Menü

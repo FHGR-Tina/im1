@@ -534,6 +534,7 @@ body {
     .hero-titel {
         display: flex;
         flex-direction: column;
+        gap: var(--abstand-akzent);             /* Abstand «meine Lieblingskamera» ↔ H1, gleich wie bei den Section-Titeln */
     }
 
     h1 {
@@ -562,7 +563,7 @@ body {
             position: absolute;                 /* frei platzieren, relativ zur Bildkarte */
             left: var(--space-m);               /* gleich weit links wie das Bild */
             bottom: var(--space-xs);
-            font-size: 16px;                    /* Mobile kleiner (aus Figma) */
+            font-size: var(--font-akzent);      /* gleich gross wie die anderen Handschrift-Texte (z. B. «drei gute Gründe») */
         }
     }
 }
@@ -618,6 +619,8 @@ body {
         gap: var(--space-xs);                   /* 8px zwischen Text und Stern */
         font-size: var(--font-h1);              /* im Figma so gross wie Heading 1 (40px / 120px), bleibt aber ein h2 (Gliederung) */
         line-height: var(--line-height-titel);
+        align-self: flex-start;                 /* Titel immer linksbündig, auch wenn der Untertitel breiter ist als der Titel
+                                                   (sonst würde der Titel nach rechts rutschen, weil die hgroup alles rechtsbündig ausrichtet) */
     }
 
     .stern {
@@ -630,14 +633,14 @@ body {
 
     /* Untertitel ragt leicht nach oben in den Titel (negativer Abstand, wie im Figma) */
     .akzent {
-        margin-top: -8px;
+        margin-top: var(--abstand-akzent);      /* einheitlicher Abstand Titel ↔ Handschrift (Variable, siehe ganz unten) */
     }
 }
 
 @media (min-width: 1512px) {
     .section-titel {
         .akzent {
-            margin-top: -16px;
+            margin-top: var(--abstand-akzent);  /* Desktop: gleiche Variable, Wert wechselt automatisch */
         }
     }
 }
@@ -749,6 +752,7 @@ body {
     transform: translate(-50%, -50%);           /* … um die eigene halbe Grösse zurückschieben = genau zentriert */
     transition: left 0.5s ease, width 0.5s ease, opacity 0.5s ease;  /* weiches Gleiten */
     cursor: pointer;                            /* Nachbarbilder kann man anklicken */
+    user-select: none;                          /* beim Wischen mit der Maus keinen Text markieren */
 
     figure {
         display: flex;
@@ -761,6 +765,7 @@ body {
         width: 100%;
         height: auto;
         aspect-ratio: 464 / 509;                /* Hochformat aus Figma */
+        pointer-events: none;                   /* Bild nicht mit der Maus «wegziehen» können (sonst stört es beim Wischen) */
         object-fit: cover;                      /* Bild füllt die Fläche, Ränder werden abgeschnitten */
         border-radius: var(--radius-card);
     }
@@ -784,19 +789,22 @@ body {
 }
 .karussell-eintrag[data-position="links"] {
     left: calc(50% - 272px);                    /* 272px = halbe Mitte (140) + Abstand (12) + halbes Nachbarbild (120) */
+    /* min() = nimmt den kleineren Wert. Auf breiteren Bildschirmen wäre «50% - 272px» zu weit innen
+       (dann sähe man das ganze Nachbarbild). -71px = Bildmitte ausserhalb → nur ein Stück schaut am Rand hervor */
+    left: min(calc(50% - 272px), -71px);
     z-index: 1;
 }
 .karussell-eintrag[data-position="rechts"] {
-    left: calc(50% + 272px);
+    left: max(calc(50% + 272px), calc(100% + 71px));   /* max() = grösserer Wert → rechts immer nur am Rand angeschnitten */
     z-index: 1;
 }
 .karussell-eintrag[data-position="weg-links"] {
-    left: calc(50% - 524px);                    /* ganz ausserhalb, nicht sichtbar */
+    left: min(calc(50% - 524px), -323px);       /* ganz ausserhalb, nicht sichtbar */
     opacity: 0;                                 /* durchsichtig → beim Wechsel von ganz links nach ganz rechts sieht man es nicht */
     z-index: 0;
 }
 .karussell-eintrag[data-position="weg-rechts"] {
-    left: calc(50% + 524px);
+    left: max(calc(50% + 524px), calc(100% + 323px));
     opacity: 0;
     z-index: 0;
 }
@@ -1480,7 +1488,7 @@ body {
 
     /* «Kennst du einen Ort?» direkt über dem h1, ohne Abstand */
     .akzent {
-        margin-bottom: calc(var(--space-s) * -1);   /* negativer Abstand hebt den gap auf. calc(… * -1) = Wert negativ machen */
+        margin-bottom: calc(var(--abstand-akzent) - var(--space-s));   /* gap (space-s) wird auf --abstand-akzent angepasst → gleich wie überall */
     }
 }
 
@@ -1839,5 +1847,115 @@ body {
     .menu-button-icon::after {
         top: 0;
         transform: rotate(-45deg);              /* in die andere Richtung → zusammen ein X */
+    }
+}
+
+
+/* =========================================================
+   MOBILE-MENÜ: ANIMATION
+   Öffnen: Das Menü gleitet von rechts herein, danach erscheinen die Links nacheinander.
+   Schliessen: Das Menü gleitet wieder nach rechts hinaus
+   (das JavaScript setzt dafür kurz die Klasse «menue-schliesst»).
+   @keyframes = Ablauf einer Animation, animation = Animation an einem Element abspielen.
+   ========================================================= */
+@media (max-width: 1511px) {
+
+    .menue-offen .header {
+        animation: menue-rein 0.45s ease;       /* Name der Animation | Dauer | Tempo-Verlauf */
+    }
+
+    .menue-offen.menue-schliesst .header {      /* body hat BEIDE Klassen → Menü schliesst gerade */
+        animation: menue-raus 0.4s ease forwards;   /* forwards = am Ende stehen bleiben (nicht zurückspringen) */
+    }
+
+    /* Links: von rechts leicht hereinschieben und einblenden.
+       backwards = vor dem Start (während der Verzögerung) schon im Anfangszustand, also unsichtbar */
+    .menue-offen .header .nav-liste li {
+        animation: link-rein 0.4s ease backwards;
+    }
+
+    /* Nacheinander: jeder Link startet etwas später (animation-delay) */
+    .menue-offen .header .nav-liste li:nth-child(1) { animation-delay: 0.2s; }
+    .menue-offen .header .nav-liste li:nth-child(2) { animation-delay: 0.28s; }
+    .menue-offen .header .nav-liste li:nth-child(3) { animation-delay: 0.36s; }
+}
+
+/* translateX(100%) = um die eigene Breite nach rechts verschoben → ganz ausserhalb des Bildschirms */
+@keyframes menue-rein {
+    from { transform: translateX(100%); }
+    to   { transform: translateX(0); }
+}
+
+@keyframes menue-raus {
+    from { transform: translateX(0); }
+    to   { transform: translateX(100%); }
+}
+
+@keyframes link-rein {
+    from {
+        opacity: 0;                             /* unsichtbar */
+        transform: translateX(40px);            /* 40px weiter rechts */
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Bewegung reduzieren: Menü erscheint ohne Animation */
+@media (prefers-reduced-motion: reduce) {
+    .menue-offen .header,
+    .menue-offen .header .nav-liste li {
+        animation: none;
+    }
+}
+
+
+/* =========================================================
+   AKKORDEON: ANIMATION BEIM AUF- UND ZUKLAPPEN
+   ::details-content = der aufklappbare Inhalt eines <details> (alles ausser <summary>).
+   Normalerweise springt er sofort auf. Hier wird seine Höhe (block-size) weich animiert.
+   interpolate-size: allow-keywords erlaubt dem Browser, auch zur Höhe «auto» zu animieren
+   (das ging in CSS früher nicht).
+   Funktioniert in aktuellen Chrome- und Edge-Versionen. Andere Browser klappen einfach ohne Animation auf.
+   ========================================================= */
+:root {
+    interpolate-size: allow-keywords;
+}
+
+.akkordeon::details-content {
+    block-size: 0;                              /* zu: Höhe 0 */
+    overflow: hidden;                           /* Text nicht über die Höhe hinaus zeigen */
+    opacity: 0;
+    transition: block-size 0.4s ease,           /* Höhe weich ändern */
+                opacity 0.4s ease,              /* Text weich ein-/ausblenden */
+                content-visibility 0.4s allow-discrete;   /* Inhalt erst NACH der Animation verstecken (sonst wäre er beim Zuklappen sofort weg) */
+}
+
+.akkordeon[open]::details-content {
+    block-size: auto;                           /* offen: so hoch wie der Inhalt */
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .akkordeon::details-content {
+        transition: none;
+    }
+}
+
+
+
+/* =========================================================
+   EINHEITLICHER ABSTAND: Titel ↔ Handschrift-Text (Klasse akzent)
+   Eine Variable für alle Stellen: Section-Titel, Hero («meine Lieblingskamera»)
+   und Kontakt («Kennst du einen Ort?»). Ändert man den Wert hier, ändert er sich überall.
+   ========================================================= */
+:root {
+    --abstand-akzent: 8px;                      /* Mobile */
+}
+
+@media (min-width: 1512px) {
+    :root {
+        --abstand-akzent: 16px;                 /* Desktop: etwas mehr, weil die Titel dort viel grösser sind */
     }
 }
