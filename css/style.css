@@ -153,3 +153,249 @@
 svg[hidden] {                                   /* [hidden] = Attribut-Selektor: nur SVGs mit dem Attribut hidden */
     display: none;
 }
+
+
+/* =========================================================
+   GRUNDFARBEN DER SEITE
+   Hintergrund und Textfarbe stehen EINMAL beim body.
+   Alle Elemente im body erben die Textfarbe (h1–h4, p, li …),
+   darum muss man sie nicht bei jedem Tag einzeln angeben.
+   Im Dark Mode ändern sich die Variablen → die ganze Seite wechselt mit.
+   ========================================================= */
+body {
+    background-color: var(--color-bg-1);        /* Creme (Dark Mode: Dunkelbraun) */
+    color: var(--color-primary);                /* Dunkelbraun (Dark Mode: Creme) */
+}
+
+/* Weicher Übergang beim Theme-Wechsel (Notiz im Figma: «Smoother Übergang beim Theme»).
+   Die Klasse «theme-uebergang» setzt das JavaScript nur kurz während des Wechsels.
+   So läuft der Übergang nur beim Klick und nicht bei jedem Laden der Seite.
+   * = alle Elemente. transition = Wert ändert sich langsam statt sofort. */
+.theme-uebergang,
+.theme-uebergang * {
+    transition: background-color 0.4s ease,     /* 0.4s = 0,4 Sekunden; ease = sanft anfangen und aufhören */
+                color 0.4s ease,
+                border-color 0.4s ease,
+                fill 0.4s ease,                 /* fill/stroke = Farben von SVG-Grafiken */
+                stroke 0.4s ease;
+}
+
+
+/* =========================================================
+   KOPFZEILE / NAVIGATION
+   Die ganze «Pille» ist der header: Logo, Links, Toggle und Menü-Button.
+   ========================================================= */
+.header {
+    position: sticky;                           /* bleibt beim Scrollen oben kleben (wie .topnav im Unterricht) */
+    top: var(--space-s);                        /* Abstand zum oberen Fensterrand, sobald er klebt */
+    z-index: 100;                               /* liegt über allen anderen Inhalten (höhere Zahl = weiter vorne) */
+    display: flex;                              /* Kinder nebeneinander */
+    align-items: center;                        /* vertikal mittig */
+    gap: var(--space-m);                        /* Abstand zwischen Navigation, Toggle und Menü-Button */
+    margin: var(--space-margin) var(--space-margin) 0;  /* oben | links+rechts | unten */
+    padding: var(--space-xs) var(--space-m);    /* Innenabstand: oben/unten | links/rechts */
+    background-color: var(--color-bg-3);        /* Rosa (Dark Mode: Weinrot) */
+    border: 1.5px solid var(--color-primary);   /* Rahmen: Dicke | Linienart | Farbe */
+    border-radius: var(--radius-card);          /* abgerundete Ecken → Pillenform */
+    box-shadow: 0 6px 10px rgba(50, 17, 20, 0.18);  /* Schatten: x | y | Unschärfe | Farbe mit 18 % Deckkraft (aus Figma) */
+
+    /* --- Navigation: Logo links, Links rechts --- */
+    .nav {
+        flex: 1;                                /* nimmt den ganzen freien Platz ein → schiebt Toggle und Menü-Button nach rechts */
+        display: flex;
+        align-items: center;
+        justify-content: space-between;         /* Logo ganz links, Liste ganz rechts */
+    }
+
+    /* --- Logo: sieht aus wie «Heading 3» aus Figma --- */
+    .logo {
+        font-family: var(--font-family-titel);  /* Lilita One */
+        font-size: var(--font-h3);              /* 24px Mobile, 32px Desktop */
+        line-height: var(--line-height-titel);
+        color: var(--color-primary);
+        text-decoration: none;                  /* Links sind standardmässig unterstrichen → ausschalten */
+        white-space: nowrap;                    /* nie umbrechen */
+    }
+
+    /* --- Liste der Links: auf dem Handy ausgeblendet (dort kommt später das Menü-Overlay) --- */
+    .nav-liste {
+        display: none;                          /* none = nicht anzeigen */
+        list-style: none;                       /* keine Aufzählungspunkte */
+        gap: var(--space-l);                    /* Abstand zwischen den Links */
+    }
+
+    /* --- einzelner Link: sieht aus wie «Paragraph» aus Figma --- */
+    .nav-link {
+        font-size: var(--font-text);
+        color: var(--color-button);             /* Bordeaux (Dark Mode: Rosa), wie im Figma */
+        text-decoration: none;
+
+        /* & = «dieses Element selbst» (hier .nav-link). &:hover = wenn die Maus darüber ist */
+        &:hover {
+            text-decoration: underline;
+            text-underline-offset: 4px;         /* Abstand der Unterstreichung zum Text */
+        }
+
+        /* aktive Seite: fett («Paragraph bold»), wie im Figma */
+        &.active {
+            font-weight: 700;
+        }
+    }
+}
+
+/* Desktop: Links anzeigen, Menü-Button ausblenden */
+@media (min-width: 1024px) {
+    .header {
+        gap: var(--space-l);
+
+        .nav-liste {
+            display: flex;                      /* Links nebeneinander anzeigen */
+        }
+
+        /* «Startseite» braucht es auf Desktop nicht, dort führt das Logo zur Startseite.
+           :first-child = das erste li in der Liste */
+        .nav-liste li:first-child {
+            display: none;
+        }
+
+        .menu-button {
+            display: none;
+        }
+    }
+}
+
+
+/* =========================================================
+   BUTTONS ZURÜCKSETZEN
+   Browser geben <button> einen grauen Rahmen und Hintergrund.
+   Für unsere Icon-Buttons schalten wir das aus.
+   ========================================================= */
+.theme-toggle,
+.menu-button {
+    display: block;
+    padding: 0;
+    border: none;
+    background: none;
+    color: inherit;                             /* inherit = Farbe vom Eltern-Element übernehmen */
+    cursor: pointer;                            /* Mauszeiger wird zur Hand → zeigt: anklickbar */
+    flex-shrink: 0;                             /* nie zusammendrücken */
+}
+
+
+/* =========================================================
+   THEME-TOGGLE (Light/Dark-Schalter)
+   Vier Varianten aus Figma:
+   1. Light Mode: Knopf auf der Sonne, Schalter Bordeaux
+   2. Dark Mode:  Knopf auf dem Mond, Schalter Rosa
+   3./4. Hover in beiden Modi: Schalter wird leicht heller (opacity)
+   Die Farben kommen aus den Variablen. Im Dark Mode ändern sich die Variablen,
+   darum wechseln die Farben automatisch mit.
+   ========================================================= */
+.theme-toggle {
+    width: 81px;                                /* Masse aus Figma */
+    height: 37px;
+    border-radius: var(--radius-pill);          /* Pillenform */
+    background-color: var(--color-button);      /* Schalter: Bordeaux (Dark Mode: Rosa) */
+    transition: opacity 0.2s ease;
+
+    &:hover {
+        opacity: 0.85;                          /* Hover: 85 % Deckkraft → wirkt etwas heller */
+    }
+
+    /* :focus-visible = sichtbarer Rahmen, wenn man mit der Tab-Taste darauf springt (Barrierefreiheit) */
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 3px;
+    }
+
+    .theme-toggle-grafik {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    /* Knopf (heller Kreis) */
+    .theme-toggle-knopf {
+        fill: var(--color-bg-1);                /* fill = Füllfarbe in SVG */
+        transition: transform 0.4s ease;        /* Knopf gleitet weich zur anderen Seite */
+    }
+
+    /* Sonne: nur Linien, darum stroke (Linienfarbe) statt fill */
+    .theme-toggle-sonne {
+        fill: none;                             /* Kreis innen leer */
+        stroke: var(--color-button);            /* dunkel auf dem hellen Knopf */
+        stroke-width: 2;                        /* Linienstärke */
+        stroke-linecap: round;                  /* abgerundete Linienenden */
+    }
+
+    /* Mond: gefüllte Form */
+    .theme-toggle-mond {
+        fill: var(--color-bg-1);                /* hell auf dem dunklen Schalter */
+    }
+}
+
+/* Dark Mode: Knopf auf den Mond schieben und die Icon-Farben tauschen */
+[data-theme="dark"] .theme-toggle {
+    .theme-toggle-knopf {
+        transform: translateX(45.4px);          /* 45.4px nach rechts = von der Sonnen- zur Mond-Mitte (63.8 − 18.4) */
+    }
+
+    .theme-toggle-sonne {
+        stroke: var(--color-bg-1);              /* Sonne liegt jetzt auf dem Schalter → Farbe wie der Knopf */
+    }
+
+    .theme-toggle-mond {
+        fill: var(--color-button);              /* Mond liegt jetzt auf dem Knopf → Farbe wie der Schalter */
+    }
+}
+
+
+/* =========================================================
+   MENÜ-BUTTON (Hamburger, nur Mobile)
+   Drei Striche: der mittlere ist das span selbst,
+   der obere und untere entstehen mit ::before und ::after.
+   ::before/::after = Pseudo-Elemente: zusätzliche «unsichtbare» Elemente, die CSS selbst erzeugt.
+   ========================================================= */
+.menu-button {
+    width: 32px;
+    height: 32px;
+    position: relative;                         /* Bezugspunkt für die Striche */
+
+    .menu-button-icon,
+    .menu-button-icon::before,
+    .menu-button-icon::after {
+        position: absolute;                     /* frei platzieren, relativ zum Button */
+        left: 4px;
+        width: 24px;
+        height: 3px;
+        border-radius: 2px;
+        background-color: var(--color-primary);
+    }
+
+    .menu-button-icon {
+        top: 14.5px;                            /* mittlerer Strich */
+    }
+
+    .menu-button-icon::before,
+    .menu-button-icon::after {
+        content: "";                            /* ohne content werden ::before/::after nicht angezeigt */
+        left: 0;                                /* relativ zum mittleren Strich */
+    }
+
+    .menu-button-icon::before {
+        top: -7.5px;                            /* oberer Strich */
+    }
+
+    .menu-button-icon::after {
+        top: 7.5px;                             /* unterer Strich */
+    }
+}
+
+/* Bewegung reduzieren: keine Übergänge */
+@media (prefers-reduced-motion: reduce) {
+    .theme-uebergang,
+    .theme-uebergang *,
+    .theme-toggle .theme-toggle-knopf {
+        transition: none;
+    }
+}

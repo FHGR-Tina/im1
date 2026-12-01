@@ -73,7 +73,6 @@
 
 <!-- =========================================================
      KOPFZEILE mit Logo und Navigation
-     Wird später per CSS oben fixiert (bleibt beim Scrollen stehen).
      ========================================================= -->
 <header class="header"> <!-- header = Kopfbereich der Seite (semantisches Tag: sagt, WAS der Inhalt ist) -->
 
@@ -92,8 +91,19 @@
          aria-label = Beschriftung für Screenreader, weil der Button nur Icons zeigt.
          aria-pressed = sagt, ob der Schalter gerade "an" (Dark Mode) ist. JavaScript ändert den Wert später. -->
     <button class="theme-toggle" id="toggle-theme" type="button" aria-label="Dark Mode" aria-pressed="false">
-        <span class="theme-toggle-icon theme-toggle-sonne" aria-hidden="true"></span> <!-- span = neutraler Container für kleine Inline-Teile; Sonnen-Icon folgt per CSS -->
-        <span class="theme-toggle-icon theme-toggle-mond" aria-hidden="true"></span>  <!-- Mond-Icon folgt per CSS -->
+        <!-- Die ganze Grafik als ein SVG (Masse aus Figma: 81 × 37 px).
+             Die Farben stehen NICHT im SVG, sondern kommen per CSS aus den Farb-Variablen.
+             So passt der Schalter automatisch zu Light und Dark Mode. -->
+        <svg class="theme-toggle-grafik" viewBox="0 0 81 37" aria-hidden="true">
+            <!-- circle = Kreis: cx/cy = Mittelpunkt, r = Radius. Der Knopf rutscht per CSS von der Sonne zum Mond -->
+            <circle class="theme-toggle-knopf" cx="18.4" cy="18.9" r="13.9"/>
+            <!-- g = Gruppe: fasst die Teile der Sonne zusammen, damit sie gemeinsam eingefärbt werden -->
+            <g class="theme-toggle-sonne">
+                <circle cx="18.4" cy="18.9" r="4.6"/>                                     <!-- Sonnen-Kreis -->
+                <path d="M18.4 8.7V10.6 M18.4 27.2V29.1 M8.3 18.9H10.1 M26.7 18.9H28.5"/>   <!-- 4 Strahlen: M = Startpunkt, V = senkrechte Linie, H = waagrechte Linie -->
+            </g>
+            <path class="theme-toggle-mond" d="M65.4 10C60.3 9.7 55.9 13.6 55.6 18.7C55.2 23.7 59.1 28.2 64.2 28.5C67.6 28.7 71 26.9 72.7 23.9C68.9 25.9 64.2 24.5 62.1 20.7C60.1 16.8 61.5 12.1 65.4 10Z"/>
+        </svg>
     </button>
 
     <!-- Menü-Button (nur auf dem Handy sichtbar, per CSS).
