@@ -1455,3 +1455,389 @@ body {
         border-radius: var(--radius-card);
     }
 }
+
+
+/* =========================================================
+   KONTAKT: «SCHREIB MIR!» + FORMULAR «Dein Vorschlag»
+   Mobile: Intro oben, Formular darunter
+   Desktop: Intro links (schmaler), Formular rechts (breiter)
+   ========================================================= */
+.kontakt {
+    display: grid;
+    gap: var(--space-l);
+    padding: var(--space-xl) var(--space-margin);
+}
+
+/* --- Intro links --- */
+.kontakt-intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-s);
+
+    h1 {
+        width: min-content;                     /* «SCHREIB» und «MIR!» untereinander (wie im Figma) */
+    }
+
+    /* «Kennst du einen Ort?» direkt über dem h1, ohne Abstand */
+    .akzent {
+        margin-bottom: calc(var(--space-s) * -1);   /* negativer Abstand hebt den gap auf. calc(… * -1) = Wert negativ machen */
+    }
+}
+
+/* --- Formular-Karte --- */
+.formular {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);                        /* Abstand zwischen allen Teilen des Formulars */
+    padding: var(--space-l);
+    background-color: var(--color-bg-2);        /* Beige (Dark Mode: Bordeaux) */
+    border-radius: var(--radius-card);
+
+    /* «Dein Vorschlag»: Stil Heading 2, aber nicht in Grossbuchstaben (wie im Figma) */
+    h2 {
+        text-transform: none;
+    }
+
+    /* Button nicht über die ganze Breite ziehen (Flexbox würde ihn sonst strecken) */
+    .button {
+        align-self: flex-start;
+    }
+}
+
+/* Name + E-Mail: Mobile untereinander, Desktop nebeneinander */
+.formular-reihe {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-m);
+}
+
+/* --- ein Feld: Label + Eingabe --- */
+.feld {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);                       /* 8px zwischen Label und Feld */
+}
+
+/* in der Reihe (Name + E-Mail): beide Felder gleich breit */
+.formular-reihe .feld {
+    flex: 1;
+}
+
+/* input und textarea gleich gestalten (wie im Unterricht bei .contact-form) */
+.feld input,
+.feld textarea {
+    width: 100%;
+    padding: var(--space-xs) var(--space-s);    /* Innenabstand: oben/unten | links/rechts */
+    border: 2px solid var(--color-button);
+    border-radius: var(--radius-card);          /* runde Felder wie im Figma */
+    background-color: var(--color-bg-1);        /* Creme (Dark Mode: Dunkelbraun) */
+    color: var(--color-primary);
+    font-family: inherit;                       /* Formularfelder erben die Schrift sonst nicht → DM Sans übernehmen */
+    font-size: var(--font-text);
+    line-height: var(--line-height-text);
+
+    /* ::placeholder = der graue Beispieltext im leeren Feld */
+    &::placeholder {
+        color: var(--color-primary);
+        opacity: 0.6;                           /* 60 % → heller als echter Text (aus Figma) */
+    }
+
+    /* :focus-visible = Feld ist angeklickt / mit Tab ausgewählt → deutlicher Rahmen */
+    &:focus-visible {
+        outline: 3px solid var(--color-primary);
+        outline-offset: 2px;
+    }
+}
+
+.feld textarea {
+    min-height: 256px;                          /* Höhe aus Figma */
+    resize: vertical;                           /* nur in der Höhe vergrösserbar, nicht in der Breite (wie im Unterricht) */
+}
+
+/* --- Checkbox «Ich bin einverstanden …» --- */
+.einverstaendnis {
+    display: flex;
+    align-items: flex-start;                    /* Kreis oben bündig mit der ersten Textzeile */
+    gap: var(--space-s);
+    cursor: pointer;                            /* ganze Zeile anklickbar (das label umschliesst alles) */
+
+    /* Eigene Checkbox: appearance: none entfernt das Standard-Kästchen des Browsers,
+       danach gestalten wir sie selbst als Kreis (wie im Figma) */
+    input {
+        appearance: none;
+        flex-shrink: 0;
+        width: 24px;
+        height: 24px;
+        margin-top: 2px;                        /* optisch auf die Textzeile ausrichten */
+        border: 2px solid var(--color-button);
+        border-radius: 50%;                     /* Kreis */
+        background-color: var(--color-bg-1);
+        cursor: pointer;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+
+        /* :checked = angehakt → Kreis füllt sich mit einem Punkt in der Mitte.
+           box-shadow inset zeichnet einen hellen Ring innen → sieht aus wie ein Punkt im Kreis */
+        &:checked {
+            background-color: var(--color-button);
+            box-shadow: inset 0 0 0 4px var(--color-bg-1);
+        }
+
+        &:focus-visible {
+            outline: 3px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+    }
+}
+
+/* --- Fehlermeldung (wird vom JavaScript eingeblendet) --- */
+.formular-fehler {
+    color: var(--color-error);                  /* Rot (Dark Mode: helles Rot) – Variable aus Figma */
+}
+
+/* hidden-Attribut sicher ausblenden, auch wenn eine CSS-Regel display setzt */
+.formular-fehler[hidden] {
+    display: none;
+}
+
+@media (min-width: 1512px) {
+    .kontakt {
+        grid-template-columns: 2fr 3fr;         /* Intro schmaler, Formular breiter (ca. wie im Figma: 585px | 827px) */
+        align-items: start;                     /* beide oben ausgerichtet, nicht gestreckt */
+        gap: var(--space-gutter);
+    }
+
+    .kontakt-intro {
+        padding-top: var(--space-l);            /* Intro etwas tiefer, auf Höhe von «Dein Vorschlag» (wie im Figma) */
+    }
+
+    .formular-reihe {
+        flex-direction: row;                    /* Name und E-Mail nebeneinander */
+        gap: var(--space-gutter);
+    }
+
+    .einverstaendnis span {
+        max-width: 517px;                       /* Textbreite aus Figma, damit die Zeilen nicht zu lang werden */
+    }
+}
+
+
+/* =========================================================
+   FORMULAR: FEHLERZUSTAND
+   aria-invalid="true" setzt das JavaScript bei leeren oder falschen Pflichtfeldern.
+   Das Feld bekommt dann einen roten Rahmen.
+   ========================================================= */
+.feld input[aria-invalid="true"],
+.einverstaendnis input[aria-invalid="true"] {
+    border-color: var(--color-error);
+}
+
+
+/* =========================================================
+   DANKE-FENSTER (<dialog>)
+   Öffnet sich nach dem Absenden mitten auf dem Bildschirm.
+   ========================================================= */
+.danke {
+    /* Mit showModal() geöffnet, zentriert der Browser das dialog-Element von selbst.
+       margin: auto sorgt dafür, dass es in allen Browsern mittig bleibt */
+    margin: auto;
+    width: calc(100% - 2 * var(--space-margin));    /* Mobile: ganze Breite minus Seitenrand links und rechts */
+    max-width: 680px;                           /* Desktop: Breite aus Figma */
+    padding: var(--space-xl);
+    border: none;                               /* dialog hat standardmässig einen Rahmen → weg */
+    border-radius: var(--radius-card);
+    background-color: var(--color-bg-2);        /* Beige (Dark Mode: Bordeaux) */
+    color: var(--color-primary);
+    text-align: center;
+
+    /* [open] = nur wenn das Fenster offen ist: Inhalt untereinander und zentriert.
+       (Ohne [open] wäre ein geschlossener dialog sonst sichtbar, weil display: flex das Ausblenden überschreibt) */
+    &[open] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: var(--space-m);
+    }
+
+    h2 {
+        text-transform: none;                   /* «Danke für deinen Vorschlag!» normal geschrieben (wie im Figma) */
+    }
+
+    /* ::backdrop = die abgedunkelte Fläche hinter dem Fenster, die der Browser automatisch erzeugt */
+    &::backdrop {
+        background-color: rgba(50, 17, 20, 0.6);   /* Dunkelbraun mit 60 % Deckkraft (aus Figma) */
+    }
+}
+
+
+/* =========================================================
+   KONTAKT: EURE VORSCHLÄGE
+   Desktop: 3 × 2 Raster → Intro-Karte + 5 Vorschlags-Karten
+   Mobile: alle Karten untereinander
+   ========================================================= */
+.vorschlaege {
+    display: grid;                              /* Raster für Intro + Karten */
+    gap: var(--space-gutter);
+    padding: var(--space-xl) var(--space-margin);
+    background-color: var(--color-bg-3);        /* Rosa (Dark Mode: Weinrot) */
+}
+
+/* Die Liste soll keinen eigenen Kasten bilden: display: contents «löst» das ul auf,
+   damit die li direkt im Raster der Section liegen (neben der Intro-Karte).
+   So entstehen 6 gleich grosse Felder: 1 Intro + 5 Vorschläge */
+.vorschlaege-liste {
+    display: contents;
+    list-style: none;
+}
+
+/* --- gemeinsame Gestaltung: Intro-Karte und Vorschlags-Karten --- */
+.vorschlaege-intro,
+.vorschlag-karte {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;             /* Inhalt oben, letzte Zeile (Name bzw. Text) ganz unten */
+    gap: var(--space-m);
+    height: 100%;                               /* alle Karten einer Zeile gleich hoch */
+    padding: var(--space-l);
+    border-radius: var(--radius-card);
+}
+
+/* --- Intro-Karte («EURE VORSCHLÄGE») --- */
+.vorschlaege-intro {
+    background-color: var(--color-bg-1);        /* hell */
+
+    /* Titel hier kleiner als bei den anderen Sections: Stil Heading 2 (wie im Figma) */
+    .section-titel h2 {
+        width: min-content;                     /* «EURE» und «VORSCHLÄGE» untereinander */
+        font-size: var(--font-h2);
+    }
+}
+
+/* --- Vorschlags-Karte --- */
+.vorschlag-karte {
+    blockquote {
+        margin-top: calc(var(--space-xs) - var(--space-m));   /* näher an den Ortsnamen: nur 8px statt gap */
+
+        /* quotes = welche Anführungszeichen verwendet werden; open-quote / close-quote setzen sie ein.
+           So stehen die «» nicht im HTML-Text, sondern kommen aus dem CSS */
+        quotes: "«" "»";
+
+        p::before {
+            content: open-quote;                /* «  vor dem Zitat */
+        }
+
+        p::after {
+            content: close-quote;               /* »  nach dem Zitat */
+        }
+    }
+
+    .vorschlag-name {
+        margin-top: auto;                       /* auto = schiebt den Namen ganz nach unten */
+        padding-top: var(--space-m);
+    }
+}
+
+/* Farben abwechselnd (wie im Figma): ungerade = beige, gerade = hell.
+   :nth-child(odd) = 1., 3., 5. Element; :nth-child(even) = 2., 4. */
+.vorschlaege-liste li:nth-child(odd) .vorschlag-karte {
+    background-color: var(--color-card-akzent); /* Beige (Dark Mode: Rosa) */
+    color: var(--color-text-akzent);            /* bleibt dunkel */
+}
+
+.vorschlaege-liste li:nth-child(even) .vorschlag-karte {
+    background-color: var(--color-bg-1);        /* Creme (Dark Mode: Dunkelbraun) */
+    color: var(--color-primary);
+}
+
+@media (min-width: 1512px) {
+    .vorschlaege {
+        grid-template-columns: repeat(3, 1fr);  /* 3 Spalten → 3 × 2 Raster */
+        grid-auto-rows: minmax(342px, auto);    /* jede Zeile mindestens 342px hoch (aus Figma) */
+    }
+
+    .vorschlaege-intro p:not(.akzent) {
+        max-width: 400px;                       /* «Orte, die mir andere empfohlen haben.» auf zwei Zeilen wie im Figma */
+    }
+}
+
+
+/* =========================================================
+   MOBILE-MENÜ (Overlay)
+   Das JavaScript setzt beim Klick auf den Hamburger die Klasse «menue-offen» auf den body.
+   Dann wird der ganze Header zu einem Vollbild-Menü (wie «Menü-Overlay» im Figma):
+   Logo oben links, X oben rechts, darunter die Links gross in der Titelschrift.
+   max-width: 1511px = nur unterhalb vom Desktop-Breakpoint. Auf Desktop gibt es kein Overlay.
+   ========================================================= */
+@media (max-width: 1511px) {
+
+    /* Seite dahinter soll nicht scrollen, solange das Menü offen ist */
+    .menue-offen {
+        overflow: hidden;
+    }
+
+    .menue-offen .header {
+        position: fixed;                        /* fest über dem ganzen Fenster */
+        inset: 0;                               /* oben, rechts, unten, links = 0 → Vollbild */
+        z-index: 200;                           /* über allem anderen */
+        align-items: flex-start;                /* Logo und X oben bündig */
+        margin: 0;
+        padding: calc(var(--space-l) + 13px) calc(var(--space-margin) + var(--space-m));  /* Abstände aus Figma */
+        border: none;                           /* keine Pille mehr */
+        border-radius: 0;
+        box-shadow: none;
+        background-color: var(--color-bg-1);    /* Creme (Dark Mode: Dunkelbraun) */
+
+        /* Logo und Links untereinander */
+        .nav {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: calc(var(--space-xl) * 2);     /* grosser Abstand zwischen Logo und Links (wie im Figma) */
+        }
+
+        /* Links-Liste anzeigen (sonst auf Mobile ausgeblendet) */
+        .nav-liste {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-l);
+        }
+
+        /* Links gross: Stil «Heading 1», in Grossbuchstaben */
+        .nav-link {
+            font-family: var(--font-family-titel);
+            font-size: var(--font-h1);
+            line-height: var(--line-height-titel);
+            font-weight: 400;                   /* Lilita One gibt es nur in 400 (sonst künstlich fett) */
+            text-transform: uppercase;
+            color: var(--color-primary);
+        }
+
+        /* Theme-Toggle im Menü ausblenden (im Figma nicht vorhanden) */
+        .theme-toggle {
+            display: none;
+        }
+    }
+}
+
+/* --- Hamburger verwandelt sich in ein X ---
+   aria-expanded="true" setzt das JavaScript, wenn das Menü offen ist.
+   Der mittlere Strich wird durchsichtig, der obere und untere drehen sich zu einem X */
+.menu-button-icon,
+.menu-button-icon::before,
+.menu-button-icon::after {
+    transition: transform 0.3s ease, top 0.3s ease, background-color 0.3s ease;
+}
+
+.menu-button[aria-expanded="true"] {
+    .menu-button-icon {
+        background-color: transparent;          /* mittlerer Strich unsichtbar */
+    }
+
+    .menu-button-icon::before {
+        top: 0;                                 /* in die Mitte schieben … */
+        transform: rotate(45deg);               /* … und schräg stellen */
+    }
+
+    .menu-button-icon::after {
+        top: 0;
+        transform: rotate(-45deg);              /* in die andere Richtung → zusammen ein X */
+    }
+}

@@ -184,3 +184,116 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 });
+
+
+// =========================================================
+// KONTAKTFORMULAR: prüfen, Fehler zeigen, Danke-Fenster öffnen
+// Es gibt keinen Server: Die Daten werden nicht verschickt.
+// Das Formular zeigt nur, wie es sich für Besuchende anfühlen würde.
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+
+    const formular = document.querySelector(".formular");
+    if (!formular) return;                      // nur auf der Kontaktseite
+
+    const fehler = formular.querySelector(".formular-fehler");
+    const danke = document.querySelector(".danke");
+    // alle Felder mit dem Attribut required (Name, E-Mail, Ort, Checkbox)
+    const pflichtfelder = formular.querySelectorAll("[required]");
+
+    // submit = das Formular wird abgeschickt (Klick auf «Absenden» oder Enter)
+    formular.addEventListener("submit", (event) => {
+        event.preventDefault();                 // Standardverhalten stoppen: Seite nicht neu laden / nicht wegschicken
+
+        let alleOk = true;                      // wir gehen davon aus, dass alles stimmt …
+
+        pflichtfelder.forEach((feld) => {
+            // checkValidity() = fragt den Browser: Erfüllt dieses Feld seine Regeln?
+            // (required = nicht leer, type="email" = mit @ usw., Checkbox = angehakt)
+            if (feld.checkValidity()) {
+                feld.setAttribute("aria-invalid", "false");
+            } else {
+                feld.setAttribute("aria-invalid", "true");   // → CSS zeigt roten Rahmen, Screenreader sagen «ungültig»
+                alleOk = false;                 // … bis ein Feld nicht stimmt
+            }
+        });
+
+        if (!alleOk) {
+            fehler.hidden = false;              // Fehlermeldung anzeigen
+            // erstes falsches Feld anspringen, damit man direkt korrigieren kann
+            formular.querySelector('[aria-invalid="true"]').focus();
+            return;                             // hier aufhören, kein Danke-Fenster
+        }
+
+        // Alles korrekt:
+        fehler.hidden = true;                   // Fehlermeldung ausblenden (falls sie vorher sichtbar war)
+        formular.reset();                       // reset() = alle Felder leeren
+        pflichtfelder.forEach((feld) => feld.removeAttribute("aria-invalid"));
+        danke.showModal();                      // Danke-Fenster öffnen (Modal = Rest der Seite ist gesperrt)
+    });
+
+    // Sobald man ein rot markiertes Feld korrigiert, verschwindet die Markierung
+    pflichtfelder.forEach((feld) => {
+        // input = bei jeder Eingabe; change = bei der Checkbox (anhaken)
+        ["input", "change"].forEach((ereignis) => {
+            feld.addEventListener(ereignis, () => {
+                if (feld.checkValidity()) {
+                    feld.setAttribute("aria-invalid", "false");
+                }
+            });
+        });
+    });
+
+    // Klick auf den dunklen Hintergrund schliesst das Danke-Fenster (wie im Figma).
+    // getBoundingClientRect() = Position und Grösse der Karte auf dem Bildschirm.
+    // Liegt der Klick ausserhalb dieser Fläche, war es der Hintergrund.
+    danke.addEventListener("click", (event) => {
+        const karte = danke.getBoundingClientRect();
+        const aussen =
+            event.clientX < karte.left || event.clientX > karte.right ||   // links oder rechts daneben
+            event.clientY < karte.top  || event.clientY > karte.bottom;    // oberhalb oder unterhalb
+
+        if (aussen) {
+            danke.close();                      // close() = Fenster schliessen
+        }
+    });
+});
+
+
+// =========================================================
+// MOBILE-MENÜ (Hamburger)
+// Klick auf den Hamburger öffnet das Vollbild-Menü, nochmals Klick (jetzt ein X) schliesst es.
+// Das Aussehen macht das CSS über die Klasse «menue-offen» am body.
+// =========================================================
+document.addEventListener("DOMContentLoaded", () => {
+
+    const menuButton = document.querySelector(".menu-button");
+    if (!menuButton) return;
+
+    // Funktion: Menü öffnen (offen = true) oder schliessen (offen = false)
+    function setzeMenue(offen) {
+        document.body.classList.toggle("menue-offen", offen);   // toggle mit 2. Wert: true = Klasse setzen, false = entfernen
+        menuButton.setAttribute("aria-expanded", offen ? "true" : "false");   // für Screenreader und fürs CSS (X)
+        menuButton.setAttribute("aria-label", offen ? "Menü schliessen" : "Menü öffnen");
+    }
+
+    // Klick auf Hamburger bzw. X
+    menuButton.addEventListener("click", () => {
+        const istOffen = menuButton.getAttribute("aria-expanded") === "true";
+        setzeMenue(!istOffen);                  // ! = umkehren: offen → zu, zu → offen
+    });
+
+    // Esc-Taste schliesst das Menü
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            setzeMenue(false);
+        }
+    });
+
+    // Wird das Fenster auf Desktop-Grösse gezogen, Menü schliessen (dort gibt es kein Overlay)
+    window.addEventListener("resize", () => {
+        if (window.innerWidth >= 1512) {       // gleicher Breakpoint wie im CSS
+            setzeMenue(false);
+        }
+    });
+});

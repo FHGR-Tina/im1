@@ -88,7 +88,9 @@
              action = wohin die Daten geschickt werden. Wir haben keinen Server, darum "#":
              JavaScript fängt das Absenden später ab, prüft die Felder und zeigt das Danke-Fenster.
              method="post" = Daten unsichtbar mitschicken (nicht in der Adresszeile). -->
-        <form class="formular karte" action="#" method="post">
+        <!-- novalidate = Browser zeigt seine eigenen Fehler-Blasen NICHT an.
+             Das required bei den Feldern bleibt, aber unser JavaScript prüft und zeigt die Fehlermeldung aus dem Figma. -->
+        <form class="formular karte" action="#" method="post" novalidate>
             <h2>Dein Vorschlag</h2>
 
             <div class="formular-reihe"> <!-- Name und E-Mail nebeneinander (auf Desktop) -->
@@ -125,7 +127,7 @@
             <!-- Checkbox: Das label umschliesst hier Feld UND Text, so ist die ganze Zeile anklickbar -->
             <label class="einverstaendnis">
                 <input type="checkbox" name="einverstaendnis" required>
-                <span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Nachricht verwendet werden.</span>
+                <span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Nachricht verwendet werden. <span aria-hidden="true">*</span></span> <!-- * = Pflichtfeld (wie bei Name, E-Mail, Ort). required oben sorgt dafür, dass ohne Haken nicht abgeschickt wird -->
             </label>
 
             <p class="pflichtfeld-hinweis">* Pflichtfeld</p>
@@ -215,7 +217,10 @@
     <p>Ich schaue mir deinen Ort gerne an. Vielleicht landet dein Vorschlag schon bald vor meiner Kameralinse.</p>
     <!-- method="dialog" = ein Klick auf den Button in diesem Formular schliesst das Fenster, ganz ohne JavaScript -->
     <form method="dialog">
-        <button class="button" type="submit">Schliessen</button>
+        <button class="button" type="submit">
+            Schliessen
+            <svg class="button-pfeil" viewBox="0 0 34 29" aria-hidden="true"><path d="M2 14.5H30.75 M19.5 2L32 14.5L19.5 27"/></svg>
+        </button>
     </form>
 </dialog>
 
