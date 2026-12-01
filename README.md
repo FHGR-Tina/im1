@@ -34,7 +34,7 @@ im1/
     │   ├── moment-bungee.jpg
     │   ├── moment-swissskills.jpg
     │   ├── moment-weihnachten.jpg
-    │   └── portrait.png
+    │   └── portrait.jpg
     └── icons/              → kleine Grafiken als SVG
         └── stern.svg
 ```
