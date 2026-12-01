@@ -97,7 +97,7 @@
 /* «Paragraph»: Grundschrift für die ganze Seite.
    Was im body steht, wird an alle Elemente darin vererbt. */
 body {
-    font-family: var(--font-family-text);
+    font-family: var(--font-family-text), sans-serif;
     font-size: var(--font-text);
     font-weight: 400;
     line-height: var(--line-height-text);
@@ -105,7 +105,7 @@ body {
 
 /* «Heading 1» – Haupttitel, pro Seite nur einmal */
 h1 {
-    font-family: var(--font-family-titel);
+    font-family: var(--font-family-titel), sans-serif;
     font-size: var(--font-h1);
     font-weight: 400;                       /* Lilita One gibt es nur in 400; sonst würde der Browser sie künstlich fett machen */
     line-height: var(--line-height-titel);
@@ -114,7 +114,7 @@ h1 {
 
 /* «Heading 2» – Section-Titel */
 h2 {
-    font-family: var(--font-family-titel);
+    font-family: var(--font-family-titel), sans-serif;
     font-size: var(--font-h2);
     font-weight: 400;
     line-height: var(--line-height-titel);
@@ -123,7 +123,7 @@ h2 {
 
 /* «Heading 3» */
 h3 {
-    font-family: var(--font-family-titel);
+    font-family: var(--font-family-titel), sans-serif;
     font-size: var(--font-h3);
     font-weight: 400;
     line-height: var(--line-height-titel);
@@ -131,7 +131,7 @@ h3 {
 
 /* «Heading 4» – Untertitel in Karten wie «Jedes Detail bleibt» */
 h4 {
-    font-family: var(--font-family-text);
+    font-family: var(--font-family-text), sans-serif;
     font-size: var(--font-h4);
     font-weight: 900;                       /* Black */
     line-height: var(--line-height-titel);
@@ -146,7 +146,7 @@ b {
 /* «Accent» – Handschrift wie «meine Lieblingskamera».
    Verwendung im HTML: <p class="akzent">meine Lieblingskamera</p> */
 .akzent {
-    font-family: var(--font-family-akzent);
+    font-family: var(--font-family-akzent), cursive;
     font-size: var(--font-akzent);
     font-weight: 400;
     line-height: var(--line-height-titel);

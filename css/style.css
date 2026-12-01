@@ -102,7 +102,7 @@
         align-items: center;                    /* Stern und Text vertikal mittig zueinander */
         gap: var(--space-s);                    /* Abstand zwischen Stern und Text */
         padding-block: 6px;                     /* oben und unten → ergibt die Höhe des Bands */
-        font-family: var(--font-family-text);   /* DM Sans */
+        font-family: var(--font-family-text), sans-serif;   /* DM Sans */
         font-size: var(--font-h4);              /* 18px Mobile, 24px Desktop (Variable aus fonts.css) */
         font-weight: 900;                       /* Black */
         line-height: 1;
@@ -209,7 +209,7 @@ body {
 
     /* --- Logo: sieht aus wie «Heading 3» aus Figma --- */
     .logo {
-        font-family: var(--font-family-titel);  /* Lilita One */
+        font-family: var(--font-family-titel), sans-serif;  /* Lilita One */
         font-size: var(--font-h3);              /* 24px Mobile, 32px Desktop */
         line-height: var(--line-height-titel);
         color: var(--color-primary);
@@ -435,7 +435,7 @@ body {
 
     /* «Mein Lieblingsobjekt» und «Seiten»: Stil «Heading 3» */
     .footer-titel {
-        font-family: var(--font-family-titel);  /* Lilita One */
+        font-family: var(--font-family-titel), sans-serif;  /* Lilita One */
         font-size: var(--font-h3);
         line-height: var(--line-height-titel);
         color: var(--color-primary);
@@ -681,7 +681,7 @@ body {
 
     /* Untertitel, z. B. «Jedes Detail bleibt»: im HTML ein h4, im Figma im Stil Heading 3 (Lilita One) */
     h4 {
-        font-family: var(--font-family-titel);
+        font-family: var(--font-family-titel), sans-serif;
         font-size: var(--font-h3);
         font-weight: 400;                       /* Lilita One gibt es nur in 400 */
     }
@@ -959,7 +959,7 @@ body {
     border-radius: var(--radius-pill);          /* Pillenform */
     background-color: var(--color-button);      /* Bordeaux (Dark Mode: Rosa) */
     color: var(--color-bg-1);                   /* Creme (Dark Mode: Dunkelbraun) */
-    font-family: var(--font-family-text);       /* DM Sans – nötig, weil <button> die Schrift sonst nicht erbt */
+    font-family: var(--font-family-text), sans-serif;       /* DM Sans – nötig, weil <button> die Schrift sonst nicht erbt */
     font-size: var(--font-text);
     font-weight: 700;                           /* «Paragraph bold» */
     text-decoration: none;                      /* <a> nicht unterstreichen */
@@ -1255,7 +1255,7 @@ body {
 }
 
 .dreh-karte-nummer {
-    font-family: var(--font-family-titel);      /* Lilita One */
+    font-family: var(--font-family-titel), sans-serif;      /* Lilita One */
     font-size: var(--font-h2);                  /* «01» im Stil Heading 2 */
     line-height: 1;
     margin-bottom: 13px;                        /* zusammen mit gap = 23px Abstand zum Titel (aus Figma) */
@@ -1286,7 +1286,7 @@ body {
    Mehr nach unten: scale erhöhen (z. B. 1.3). Weniger: kleiner (z. B. 1.1). */
 .dreh-karten li:nth-child(1) .dreh-karte-hinten img {
     transform: scale(1.2);
-    transform-origin: 50% 0%;                   /* waagrecht Mitte | senkrecht ganz oben */
+    transform-origin: 50% 0;                     /* waagrecht Mitte | senkrecht ganz oben */
 }
 
 /* Karte 3: Hochformat → hier funktioniert object-position. 30% = etwas tiefer als vorher (20%) → Bild rutscht leicht nach oben */
@@ -1802,7 +1802,7 @@ body {
 
         /* Links gross: Stil «Heading 1», in Grossbuchstaben */
         .nav-link {
-            font-family: var(--font-family-titel);
+            font-family: var(--font-family-titel), sans-serif;
             font-size: var(--font-h1);
             line-height: var(--line-height-titel);
             font-weight: 400;                   /* Lilita One gibt es nur in 400 (sonst künstlich fett) */
