@@ -1,0 +1,170 @@
+/* =========================================================
+   FONTS.CSS – alles, was mit Schrift zu tun hat
+   Aufbau in 3 Teilen:
+   1. @font-face   → Schriftdateien laden
+   2. Variablen    → Schriftfamilien und -grössen (wie die Textstile in Figma)
+   3. Textstile    → Variablen den HTML-Tags zuweisen
+   ========================================================= */
+
+
+/* =========================================================
+   1. SCHRIFTEN LADEN (@font-face)
+   Mit @font-face sagt man dem Browser: «Es gibt eine Schrift mit diesem Namen,
+   und die Datei liegt hier.» Für jede Strichstärke braucht es einen eigenen Block.
+   ========================================================= */
+
+/* --- Lilita One: Titel (H1–H3) --- */
+@font-face {
+    font-family: "Lilita One";                                   /* Name, unter dem wir die Schrift im CSS verwenden */
+    src: url("../fonts/LilitaOne-Regular.ttf") format("truetype"); /* Pfad zur Datei; "../" = einen Ordner hoch, da diese Datei in css/ liegt. .ttf = Format "truetype" */
+    font-weight: 400;                                            /* Strichstärke dieser Datei (400 = normal) */
+    font-style: normal;                                          /* nicht kursiv */
+    font-display: swap;                                          /* zuerst Ersatzschrift zeigen, dann austauschen, sobald geladen (Text ist nie unsichtbar) */
+}
+
+/* --- DM Sans: Fliesstext, H4 ---
+   Das ist eine VARIABLE SCHRIFT: Eine einzige Datei enthält alle Strichstärken.
+   Statt einem Block pro Stärke (400, 700, 900) braucht es nur einen Block
+   mit einem Bereich: "font-weight: 100 1000" = alle Stärken von 100 bis 1000.
+   Im Dateinamen steht, was variabel ist: "wght" = weight (Stärke),
+   "opsz" = optical size (Feinheiten passen sich automatisch der Schriftgrösse an). */
+@font-face {
+    font-family: "DM Sans";
+    src: url("../fonts/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 100 1000;                                       /* Bereich: deckt Regular 400, Bold 700 und Black 900 ab */
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Kursive Variante: gleicher Name, aber font-style: italic.
+   Der Browser nimmt diese Datei automatisch, wenn Text kursiv sein soll (z. B. <em>). */
+@font-face {
+    font-family: "DM Sans";
+    src: url("../fonts/DMSans-Italic-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 100 1000;
+    font-style: italic;
+    font-display: swap;
+}
+
+/* --- Nothing You Could Do: Handschrift-Akzente («Accent» in Figma) --- */
+@font-face {
+    font-family: "Nothing You Could Do";
+    src: url("../fonts/NothingYouCouldDo-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* =========================================================
+   2. VARIABLEN (Custom Properties)
+   :root = das oberste Element (<html>). Was hier steht, gilt auf der ganzen Seite.
+   Variablen beginnen mit "--" und werden mit var(--name) verwendet.
+   Vorteil: Ändert sich das Design, ändert man nur hier einen Wert.
+
+   «Mobile First»: Zuerst stehen die Mobile-Werte als Standard.
+   Die Desktop-Werte überschreiben sie weiter unten nur auf grossen Bildschirmen.
+
+   rem = Vielfaches der Browser-Grundschrift (meist 16px). 1.5rem = 24px.
+   Vorteil gegenüber px: Vergrössert jemand die Schrift im Browser, wächst alles mit.
+   ========================================================= */
+
+:root {
+    /* --- Schriftfamilien ---
+       Nach dem Komma steht eine Ersatzschrift (Fallback), falls die eigene Schrift nicht lädt. */
+    --font-family-titel: "Lilita One", sans-serif;
+    --font-family-text: "DM Sans", sans-serif;
+    --font-family-akzent: "Nothing You Could Do", cursive;
+
+    /* --- Schriftgrössen Mobile (Standard) --- */
+    --font-h1: 2.5rem;        /* 40px */
+    --font-h2: 2.125rem;      /* 34px */
+    --font-h3: 1.5rem;        /* 24px */
+    --font-h4: 1.125rem;      /* 18px */
+    --font-text: 1.125rem;    /* 18px */
+    --font-akzent: 1.5rem;    /* 24px */
+
+    /* --- Zeilenabstände ---
+       Ohne Einheit = Vielfaches der Schriftgrösse (1.3 = 130 %). */
+    --line-height-titel: 1;   /* Titel: eng, wie in Figma (100 %) */
+    --line-height-text: 1.3;  /* Fliesstext: etwas Luft, damit er gut lesbar ist */
+}
+
+/* @media = Regel gilt nur, wenn die Bedingung stimmt.
+   min-width: 64rem = ab 1024px Bildschirmbreite → Desktop-Werte aus Figma */
+@media (min-width: 64rem) {
+    :root {
+        --font-h1: 7.5rem;    /* 120px */
+        --font-h2: 3.75rem;   /* 60px */
+        --font-h3: 2rem;      /* 32px */
+        --font-h4: 1.5rem;    /* 24px */
+        --font-text: 1.5rem;  /* 24px */
+        --font-akzent: 2rem;  /* 32px */
+    }
+}
+
+
+/* =========================================================
+   3. TEXTSTILE – entsprechen den Textstilen in Figma
+   Die Regeln gelten direkt für die HTML-Tags. Im HTML muss man also
+   nichts mehr angeben: Jedes <h2> sieht automatisch aus wie «Heading 2».
+   ========================================================= */
+
+/* «Paragraph»: Grundschrift für die ganze Seite.
+   Was im body steht, wird an alle Elemente darin vererbt. */
+body {
+    font-family: var(--font-family-text);
+    font-size: var(--font-text);
+    font-weight: 400;
+    line-height: var(--line-height-text);
+}
+
+/* «Heading 1» – Haupttitel, pro Seite nur einmal */
+h1 {
+    font-family: var(--font-family-titel);
+    font-size: var(--font-h1);
+    font-weight: 400;                       /* Lilita One gibt es nur in 400; sonst würde der Browser sie künstlich fett machen */
+    line-height: var(--line-height-titel);
+    text-transform: uppercase;              /* Grossbuchstaben per CSS: im HTML bleibt der Text normal geschrieben (besser für Screenreader) */
+}
+
+/* «Heading 2» – Section-Titel wie «Warum sie», «Meine Bilder» */
+h2 {
+    font-family: var(--font-family-titel);
+    font-size: var(--font-h2);
+    font-weight: 400;
+    line-height: var(--line-height-titel);
+    text-transform: uppercase;
+}
+
+/* «Heading 3» – Kartentitel wie «40,2 MP» */
+h3 {
+    font-family: var(--font-family-titel);
+    font-size: var(--font-h3);
+    font-weight: 400;
+    line-height: var(--line-height-titel);
+}
+
+/* «Heading 4» – Untertitel in Karten wie «Jedes Detail bleibt» */
+h4 {
+    font-family: var(--font-family-text);
+    font-size: var(--font-h4);
+    font-weight: 900;                       /* Black */
+    line-height: var(--line-height-titel);
+}
+
+/* «Paragraph bold» – <strong> = wichtiger Text, wird fett dargestellt */
+strong,
+b {
+    font-weight: 700;
+}
+
+/* «Accent» – Handschrift wie «meine Lieblingskamera».
+   Es gibt kein eigenes HTML-Tag dafür, darum eine Klasse.
+   Verwendung im HTML: <p class="akzent">meine Lieblingskamera</p> */
+.akzent {
+    font-family: var(--font-family-akzent);
+    font-size: var(--font-akzent);
+    font-weight: 400;
+    line-height: var(--line-height-titel);
+}

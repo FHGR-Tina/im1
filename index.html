@@ -1,10 +1,269 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+<!DOCTYPE html> <!-- sagt dem Browser: Das ist ein HTML5-Dokument -->
+<html lang="de-CH"> <!-- Sprache der Seite; "de-CH" = Deutsch, wie es in der Schweiz verwendet wird (z. B. "ss" statt "ß"); auch nur "de" möglich -->
+<head> <!-- Kopfbereich: Infos für Browser & Suchmaschinen, wird NICHT auf der Seite angezeigt -->
+    <meta charset="UTF-8"> <!-- Zeichensatz, damit ä, ö, ü, é usw. korrekt dargestellt werden -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Seite passt sich der Bildschirmbreite an (wichtig fürs Handy) -->
+    <meta name="description" content="Meine Lieblingskamera, die Fujifilm X100VI: warum ich sie liebe und welche Bilder damit entstanden sind."> <!-- Text, den Google in den Suchergebnissen anzeigen kann -->
+    <title>Fujifilm X100VI – Mein Lieblingsobjekt</title> <!-- steht oben im Browser-Tab -->
+    <!-- nur EINE CSS-Datei einbinden: style.css holt resets.css und fonts.css selbst per @import -->
+    <link rel="stylesheet" href="./css/style.css">
 </head>
-<body>
+<!-- data-theme="light" = aktuelles Farbschema. Das JavaScript setzt es beim Klick auf den Umschalter
+     auf "dark", und das CSS ([data-theme="dark"]) tauscht dann die Farb-Variablen aus -->
+<body data-theme="light">
 
+<!-- =========================================================
+     LAUFBAND OBEN
+     Reine Dekoration. aria-hidden="true" = Screenreader (Vorleseprogramme für
+     blinde Menschen) überspringen diesen Bereich, sonst würden sie den Text
+     immer wieder vorlesen. Der Text steht mehrfach da, damit er später beim
+     Bewegen (Animation per CSS) lückenlos weiterläuft.
+     ========================================================= -->
+<div class="banner" aria-hidden="true"> <!-- div = neutraler Container ohne Bedeutung; class = Name, über den wir ihn im CSS ansprechen -->
+    <p class="banner-text">Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆</p>
+</div>
+
+<!-- =========================================================
+     KOPFZEILE mit Logo und Navigation
+     Wird später per CSS oben fixiert (bleibt beim Scrollen stehen).
+     ========================================================= -->
+<header class="header"> <!-- header = Kopfbereich der Seite (semantisches Tag: sagt, WAS der Inhalt ist) -->
+
+    <!-- Logo: Link zur Startseite. Bewusst "./index.html" statt nur "./": "./" funktioniert nur auf einem Server, beim direkten Öffnen der Datei zeigt der Browser sonst den Ordnerinhalt -->
+    <a class="logo" href="./index.html">Fujifilm X100VI</a>
+
+    <!-- nav = Hauptnavigation. aria-label gibt ihr einen Namen, weil es auf der Seite
+         zwei Navigationen gibt (oben und im Footer). id = eindeutiger Name, nur einmal pro Seite erlaubt -->
+    <nav class="nav" id="hauptnavigation" aria-label="Hauptnavigation">
+        <ul class="nav-liste"> <!-- ul = ungeordnete Liste; Navigationen sind eine Liste von Links -->
+            <!-- Aktuelle Seite doppelt markiert:
+                 class="active" = fürs CSS (hervorheben, wie im Unterricht)
+                 aria-current="page" = für Screenreader («aktuelle Seite») -->
+            <li><a class="nav-link active" href="./index.html" aria-current="page">Startseite</a></li>
+            <li><a class="nav-link" href="./ueber-mich.html">Über mich</a></li>
+            <li><a class="nav-link" href="./kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- Theme-Umschalter (Light/Dark).
+         button = etwas, das eine AKTION auslöst (im Gegensatz zu <a>, das zu einer anderen Seite führt).
+         type="button" = ist kein Formular-Absende-Button.
+         aria-label = Beschriftung für Screenreader, weil der Button nur Icons zeigt.
+         aria-pressed = sagt, ob der Schalter gerade "an" (Dark Mode) ist. JavaScript ändert den Wert später. -->
+    <button class="theme-toggle" id="toggle-theme" type="button" aria-label="Dark Mode" aria-pressed="false">
+        <span class="theme-toggle-icon theme-toggle-sonne" aria-hidden="true"></span> <!-- span = neutraler Container für kleine Inline-Teile; Sonnen-Icon folgt per CSS -->
+        <span class="theme-toggle-icon theme-toggle-mond" aria-hidden="true"></span>  <!-- Mond-Icon folgt per CSS -->
+    </button>
+
+    <!-- Menü-Button (nur auf dem Handy sichtbar, per CSS).
+         aria-expanded = ist das Menü gerade offen? (false/true, ändert JavaScript)
+         aria-controls = welches Element der Button steuert (die id der Navigation) -->
+    <button class="menu-button" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptnavigation">
+        <span class="menu-button-icon" aria-hidden="true"></span> <!-- Hamburger-Icon (drei Striche) folgt per CSS -->
+    </button>
+</header>
+
+<!-- =========================================================
+     HAUPTTEIL – der eigentliche Inhalt dieser Seite.
+     main gibt es pro Seite nur einmal.
+     ========================================================= -->
+<main>
+
+    <!-- ===== HERO: grosser Einstieg ganz oben =====
+         section = thematischer Abschnitt; sollte immer eine Überschrift haben.
+         aria-labelledby verbindet den Abschnitt mit seiner Überschrift (über deren id). -->
+    <section class="hero" aria-labelledby="hero-titel">
+
+        <!-- Text zuerst im HTML, weil er wichtiger ist (Mobile steht er auch oben).
+             Auf Desktop stellen wir das Bild per CSS nach links. -->
+        <div class="hero-text">
+            <p class="akzent">meine Lieblingskamera</p> <!-- Handschrift-Stil aus fonts.css -->
+            <h1 id="hero-titel">Fujifilm X100VI</h1> <!-- h1 = wichtigster Titel, nur einmal pro Seite. Grossbuchstaben macht das CSS -->
+            <p>Kompakt, stilvoll und mit analogem Flair: Das ist die Fujifilm X100VI – meine ständige Begleiterin. Ob beim Wandern, auf Reisen oder im Alltag: Sie ist fast immer dabei und hält schöne Momente so fest, wie sie wirklich waren.</p>
+        </div>
+
+        <!-- figure = eigenständiges Bild mit Bildunterschrift (figcaption) -->
+        <figure class="hero-bild karte">
+            <!-- img = Bild. src = Pfad zur Datei.
+                 alt = Alternativtext: wird vorgelesen oder angezeigt, wenn das Bild nicht lädt. Pflicht!
+                 width/height = Originalgrösse; so reserviert der Browser schon Platz, bevor das Bild geladen ist (kein Springen der Seite) -->
+            <img src="./img/home/kamera-x100vi.png" alt="Die Fujifilm X100VI in Silber, schräg von vorne fotografiert" width="626" height="479">
+            <figcaption class="akzent">fast immer dabei!</figcaption>
+        </figure>
+    </section>
+
+    <!-- ===== WARUM SIE: drei Fakten-Karten ===== -->
+    <section class="warum" aria-labelledby="warum-titel">
+
+        <!-- Section-Titel: Titel + Handschrift-Untertitel.
+             hgroup = gruppiert eine Überschrift mit einem dazugehörigen Untertitel. -->
+        <hgroup class="section-titel">
+            <h2 id="warum-titel">
+                Warum sie
+                <!-- alt="" (leer) = rein dekoratives Bild, Screenreader ignorieren es -->
+                <img class="stern" src="./img/icons/stern.svg" alt="" width="24" height="24">
+            </h2>
+            <p class="akzent">drei gute Gründe</p>
+        </hgroup>
+
+        <!-- Liste, weil es drei gleichartige Punkte sind (Screenreader sagen dann «Liste, 3 Einträge») -->
+        <ul class="fakten">
+            <li>
+                <!-- article = in sich abgeschlossener Inhalt, der auch alleine Sinn ergibt (hier: eine Karte) -->
+                <article class="fakt-karte karte">
+                    <h3>40,2 MP</h3>
+                    <h4>Jedes Detail bleibt</h4>
+                    <p>Der X-Trans-CMOS-5-HR-Sensor hält selbst feine Strukturen fest, vom Nebel am Pilatus bis zur Dunkelheit in London.</p>
+                </article>
+            </li>
+            <li>
+                <article class="fakt-karte karte">
+                    <h3>23 mm F2</h3>
+                    <h4>Eine Brennweite, mehr Fokus</h4>
+                    <p>Kein Zoom, keine Ablenkung: Die feste Brennweite zwingt mich, näher heranzugehen und bewusster zu komponieren.</p>
+                </article>
+            </li>
+            <li>
+                <article class="fakt-karte karte">
+                    <h3>Film-Looks</h3>
+                    <h4>Analoger Look ohne Umweg</h4>
+                    <p>Classic Chrome, Acros oder Classic Neg geben meinen Bildern direkt aus der Kamera den Charakter von Film.</p>
+                </article>
+            </li>
+        </ul>
+    </section>
+
+    <!-- ===== MEINE BILDER: Karussell ===== -->
+    <section class="bilder" aria-labelledby="bilder-titel">
+
+        <hgroup class="section-titel">
+            <h2 id="bilder-titel">
+                Meine Bilder
+                <img class="stern" src="./img/icons/stern.svg" alt="" width="24" height="24">
+            </h2>
+            <p class="akzent">die Welt durch meine Linse</p>
+        </hgroup>
+
+        <!-- Karussell: die Bewegung kommt später per JavaScript.
+             aria-roledescription sagt Screenreadern, dass es ein Karussell ist. -->
+        <div class="karussell" aria-roledescription="Karussell" aria-label="Meine Bilder">
+
+            <!-- Pfeil-Buttons: lösen eine Aktion aus → button, nicht a -->
+            <button class="karussell-pfeil karussell-zurueck" type="button" aria-label="Vorheriges Bild">
+                <span aria-hidden="true">‹</span> <!-- Platzhalter-Zeichen, Icon folgt per CSS -->
+            </button>
+
+            <!-- ol = geordnete Liste: die Reihenfolge der Bilder ist wichtig -->
+            <ol class="karussell-liste">
+                <li class="karussell-eintrag">
+                    <figure>
+                        <img src="./img/home/karussell-butter-rock.jpg" alt="Weisse Kreidefelsen an der Küste, davor türkisfarbenes Meer" width="464" height="509">
+                        <figcaption>
+                            <strong>Butter Rock</strong> <!-- strong = wichtiger Text, fett («Paragraph bold») -->
+                            <span>Jurassic Coast · 2025</span>
+                        </figcaption>
+                    </figure>
+                </li>
+                <!-- class="ist-aktiv" = das Bild, das gerade in der Mitte gross angezeigt wird. JavaScript verschiebt diese Klasse später -->
+                <li class="karussell-eintrag ist-aktiv">
+                    <figure>
+                        <img src="./img/home/karussell-big-ben.jpg" alt="Big Ben in London bei Nacht, beleuchtet, mit Lichtspuren von Autos" width="464" height="509">
+                        <figcaption>
+                            <strong>Big Ben bei Nacht</strong>
+                            <span>London · 2025</span>
+                        </figcaption>
+                    </figure>
+                </li>
+                <li class="karussell-eintrag">
+                    <figure>
+                        <img src="./img/home/karussell-pilatus.jpg" alt="Grüner Berghang, der in eine dichte weisse Nebelwand übergeht" width="464" height="509">
+                        <figcaption>
+                            <strong>Am Abgrund in den Nebel</strong>
+                            <span>Pilatus · 2025</span>
+                        </figcaption>
+                    </figure>
+                </li>
+                <li class="karussell-eintrag">
+                    <figure>
+                        <img src="./img/home/karussell-velo.jpg" alt="Zwei Velofahrerinnen auf einem roten Veloweg, im Hintergrund ein weisses Hotel" width="464" height="509">
+                        <figcaption>
+                            <strong>Die Velostadt</strong>
+                            <span>Amsterdam · 2026</span>
+                        </figcaption>
+                    </figure>
+                </li>
+                <li class="karussell-eintrag">
+                    <figure>
+                        <img src="./img/home/karussell-strand.jpg" alt="Frau auf einem Sandweg zu einem türkisblauen Meer mit Felsinseln" width="464" height="509">
+                        <figcaption>
+                            <strong>Angekommen im Paradies</strong>
+                            <span>Lombok · 2026</span>
+                        </figcaption>
+                    </figure>
+                </li>
+            </ol>
+
+            <button class="karussell-pfeil karussell-weiter" type="button" aria-label="Nächstes Bild">
+                <span aria-hidden="true">›</span>
+            </button>
+
+            <!-- Punkte unter dem Karussell: zeigen, welches Bild aktiv ist, und springen per Klick dorthin -->
+            <div class="karussell-punkte">
+                <button class="karussell-punkt" type="button" aria-label="Bild 1 anzeigen"></button>
+                <button class="karussell-punkt" type="button" aria-label="Bild 2 anzeigen" aria-current="true"></button> <!-- aria-current="true" = aktueller Punkt -->
+                <button class="karussell-punkt" type="button" aria-label="Bild 3 anzeigen"></button>
+                <button class="karussell-punkt" type="button" aria-label="Bild 4 anzeigen"></button>
+                <button class="karussell-punkt" type="button" aria-label="Bild 5 anzeigen"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CALL TO ACTION: Aufforderung zum Handeln ===== -->
+    <section class="cta" aria-labelledby="cta-titel">
+        <h2 id="cta-titel">Kennst du einen Ort, den ich unbedingt fotografieren soll?</h2>
+        <!-- Ein Link, der wie ein Button aussieht: Er FÜHRT zu einer anderen Seite, darum <a> und nicht <button> -->
+        <a class="button" href="./kontakt.html">
+            Schreib mir
+            <span class="button-pfeil" aria-hidden="true">→</span> <!-- Pfeil ist Dekoration -->
+        </a>
+    </section>
+
+</main>
+
+<!-- =========================================================
+     FUSSZEILE
+     ========================================================= -->
+<footer class="footer"> <!-- footer = Fussbereich: z. B. Kontakt, Links, Copyright -->
+
+    <div class="footer-marke">
+        <p class="footer-titel">
+            <strong>Mein Lieblingsobjekt</strong>
+            <img class="stern" src="./img/icons/stern.svg" alt="" width="24" height="24">
+        </p>
+        <p>Fujifilm X100VI</p>
+    </div>
+
+    <!-- zweite Navigation, darum mit eigenem aria-label -->
+    <nav class="footer-nav" aria-label="Seiten">
+        <p class="footer-titel"><strong>Seiten</strong></p>
+        <ul>
+            <li><a href="./index.html" aria-current="page">Startseite</a></li>
+            <li><a href="./ueber-mich.html">Über mich</a></li>
+            <li><a href="./kontakt.html">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <!-- small = Kleingedrucktes, z. B. Copyright. &copy; erzeugt das ©-Zeichen -->
+    <p class="footer-copyright"><small>&copy; 2026 Tina · Projekt IM1, Multimedia Production FHGR</small></p>
+</footer>
+
+<!-- LAUFBAND UNTEN (gleich wie oben) -->
+<div class="banner" aria-hidden="true">
+    <p class="banner-text">Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆</p>
+</div>
+
+<!-- JavaScript am Ende des body (wie im Unterricht).
+     defer = erst ausführen, wenn das ganze HTML gelesen ist; so findet das Script alle Elemente -->
+<script src="./js/main.js" defer></script>
 </body>
 </html>
