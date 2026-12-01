@@ -1,0 +1,219 @@
+<!DOCTYPE html> <!-- HTML5-Dokument -->
+<html lang="de-CH"> <!-- Sprache: Deutsch (Schweiz) -->
+<head>
+    <meta charset="UTF-8"> <!-- Zeichensatz für Umlaute -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- passt sich der Bildschirmbreite an -->
+    <meta name="description" content="Kennst du einen Ort, den ich fotografieren soll? Schick mir deinen Vorschlag."> <!-- Beschreibung für Suchmaschinen -->
+    <title>Kontakt – Mein Lieblingsobjekt</title> <!-- Titel im Browser-Tab -->
+    <!-- nur EINE CSS-Datei einbinden: style.css holt resets.css und fonts.css selbst per @import -->
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<!-- data-theme="light" = aktuelles Farbschema. Das JavaScript setzt es beim Klick auf den Umschalter
+     auf "dark", und das CSS ([data-theme="dark"]) tauscht dann die Farb-Variablen aus -->
+<body data-theme="light">
+
+<!-- ===== LAUFBAND OBEN (Dekoration, siehe index.html) ===== -->
+<div class="banner" aria-hidden="true">
+    <p class="banner-text">Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆</p>
+</div>
+
+<!-- ===== KOPFZEILE (aria-current="page" bei «Kontakt») ===== -->
+<header class="header">
+    <a class="logo" href="./index.html">Fujifilm X100VI</a>
+
+    <nav class="nav" id="hauptnavigation" aria-label="Hauptnavigation">
+        <ul class="nav-liste">
+            <li><a class="nav-link" href="./index.html">Startseite</a></li>
+            <li><a class="nav-link" href="./ueber-mich.html">Über mich</a></li>
+            <li><a class="nav-link active" href="./kontakt.html" aria-current="page">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <button class="theme-toggle" id="toggle-theme" type="button" aria-label="Dark Mode" aria-pressed="false">
+        <span class="theme-toggle-icon theme-toggle-sonne" aria-hidden="true"></span>
+        <span class="theme-toggle-icon theme-toggle-mond" aria-hidden="true"></span>
+    </button>
+
+    <button class="menu-button" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptnavigation">
+        <span class="menu-button-icon" aria-hidden="true"></span>
+    </button>
+</header>
+
+<main>
+
+    <!-- ===== KONTAKT: Intro + Formular ===== -->
+    <section class="kontakt" aria-labelledby="kontakt-titel">
+
+        <div class="kontakt-intro">
+            <p class="akzent">Kennst du einen Ort?</p>
+            <h1 id="kontakt-titel">Schreib mir!</h1>
+            <p>Ich freue mich auf deine Antwort.</p>
+        </div>
+
+        <!-- form = Formular. Alles, was man ausfüllt, steht darin.
+             action = wohin die Daten geschickt werden. Wir haben keinen Server, darum "#":
+             JavaScript fängt das Absenden später ab, prüft die Felder und zeigt das Danke-Fenster.
+             method="post" = Daten unsichtbar mitschicken (nicht in der Adresszeile). -->
+        <form class="formular karte" action="#" method="post">
+            <h2>Dein Vorschlag</h2>
+
+            <div class="formular-reihe"> <!-- Name und E-Mail nebeneinander (auf Desktop) -->
+                <div class="feld">
+                    <!-- label = Beschriftung eines Feldes. for="name" verbindet es mit dem Feld, das id="name" hat:
+                         Klickt man auf das Label, springt der Cursor ins Feld, und Screenreader lesen die Beschriftung vor -->
+                    <label for="name">Name <span aria-hidden="true">*</span></label>
+                    <!-- input = Eingabefeld.
+                         type="text"     = normaler Text
+                         name="name"     = Name, unter dem der Wert verschickt wird
+                         placeholder     = grauer Beispieltext im leeren Feld (ersetzt KEIN Label!)
+                         autocomplete    = Browser darf gespeicherte Werte vorschlagen (hier den Namen)
+                         required        = Pflichtfeld: ohne Eingabe lässt sich das Formular nicht absenden -->
+                    <input type="text" id="name" name="name" placeholder="Vorname Nachname" autocomplete="name" required>
+                </div>
+                <div class="feld">
+                    <label for="email">E-Mail <span aria-hidden="true">*</span></label>
+                    <!-- type="email" = Browser prüft, ob es wie eine E-Mail-Adresse aussieht (mit @), und zeigt auf dem Handy die passende Tastatur -->
+                    <input type="email" id="email" name="email" placeholder="name@mail.ch" autocomplete="email" required>
+                </div>
+            </div>
+
+            <div class="feld">
+                <label for="ort">Ort <span aria-hidden="true">*</span></label>
+                <input type="text" id="ort" name="ort" placeholder="z. B. Caumasee bei Sonnenaufgang" required>
+            </div>
+
+            <div class="feld">
+                <label for="nachricht">Nachricht</label>
+                <!-- textarea = mehrzeiliges Textfeld. rows = sichtbare Zeilen (Höhe macht später das CSS) -->
+                <textarea id="nachricht" name="nachricht" rows="6" placeholder="Was macht diesen Ort so besonders?"></textarea>
+            </div>
+
+            <!-- Checkbox: Das label umschliesst hier Feld UND Text, so ist die ganze Zeile anklickbar -->
+            <label class="einverstaendnis">
+                <input type="checkbox" name="einverstaendnis" required>
+                <span>Ich bin einverstanden, dass meine Angaben zur Beantwortung meiner Nachricht verwendet werden.</span>
+            </label>
+
+            <p class="pflichtfeld-hinweis">* Pflichtfeld</p>
+
+            <!-- Fehlermeldung: hidden = vorerst versteckt, JavaScript zeigt sie bei Bedarf an.
+                 role="alert" = Screenreader lesen den Text sofort vor, sobald er erscheint -->
+            <p class="formular-fehler" role="alert" hidden>Bitte fülle alle Pflichtfelder aus, damit ich deinen Vorschlag erhalte.</p>
+
+            <!-- type="submit" = dieser Button schickt das Formular ab -->
+            <button class="button" type="submit">
+                Absenden
+                <span class="button-pfeil" aria-hidden="true">→</span>
+            </button>
+        </form>
+    </section>
+
+    <!-- ===== EURE VORSCHLÄGE: Karten mit Empfehlungen ===== -->
+    <section class="vorschlaege" aria-labelledby="vorschlaege-titel">
+
+        <!-- Die erste Karte ist der Titel der Section -->
+        <div class="vorschlaege-intro karte">
+            <hgroup class="section-titel">
+                <h2 id="vorschlaege-titel">Eure Vorschläge</h2>
+                <p class="akzent">schon fotografiert?</p>
+            </hgroup>
+            <p>Orte, die mir andere empfohlen haben.</p>
+        </div>
+
+        <ul class="vorschlaege-liste">
+            <li>
+                <article class="vorschlag-karte karte">
+                    <h3>Caumasee</h3>
+                    <!-- blockquote = Zitat von jemand anderem. Die «» zeigen wir später per CSS an -->
+                    <blockquote>
+                        <p>Am frühen Morgen, wenn der Nebel noch über dem Wasser liegt – türkis wie nirgends sonst.</p>
+                    </blockquote>
+                    <p class="vorschlag-name">Max Schreiber</p>
+                </article>
+            </li>
+            <li>
+                <article class="vorschlag-karte karte">
+                    <h3>Ruinaulta</h3>
+                    <blockquote>
+                        <p>Die Rheinschlucht vom Aussichtspunkt aus – perfekt für Classic Chrome.</p>
+                    </blockquote>
+                    <p class="vorschlag-name">Juliana Tobler</p>
+                </article>
+            </li>
+            <li>
+                <article class="vorschlag-karte karte">
+                    <h3>Viamala-Schlucht</h3>
+                    <blockquote>
+                        <p>Mittags fällt das Licht bis ganz nach unten in die Schlucht – Schatten, Felsen und das grüne Wasser sind wie gemacht für Classic Neg.</p>
+                    </blockquote>
+                    <p class="vorschlag-name">Nora Meier</p>
+                </article>
+            </li>
+            <li>
+                <article class="vorschlag-karte karte">
+                    <h3>Altstadt Chur bei Nacht</h3>
+                    <blockquote>
+                        <p>Die Gassen rund um die Martinskirche sind abends fast leer. Mit den Laternen wirkt alles wie ein Filmset – ideal für schwarz-weisse Bilder mit Acros.</p>
+                    </blockquote>
+                    <p class="vorschlag-name">Fabienne Roth</p>
+                </article>
+            </li>
+            <li>
+                <article class="vorschlag-karte karte">
+                    <h3 lang="rm">Lai da Palpuogna</h3> <!-- lang="rm" = Rätoromanisch, für die richtige Aussprache -->
+                    <blockquote>
+                        <p>Im Herbst, wenn die Lärchen gelb sind. Am besten früh, bevor die Leute kommen – die Spiegelung im See ist dann einfach unglaublich.</p>
+                    </blockquote>
+                    <p class="vorschlag-name">Tim Staubli</p>
+                </article>
+            </li>
+        </ul>
+    </section>
+
+</main>
+
+<!-- ===== DANKE-FENSTER =====
+     dialog = Pop-up-Fenster, das der Browser mitbringt.
+     Es ist unsichtbar, bis JavaScript es mit showModal() öffnet. Dann legt der Browser
+     automatisch einen abgedunkelten Hintergrund darunter, und die Esc-Taste schliesst es. -->
+<dialog class="danke" aria-labelledby="danke-titel">
+    <h2 id="danke-titel">Danke für deinen Vorschlag!</h2>
+    <p>Ich schaue mir deinen Ort gerne an. Vielleicht landet dein Vorschlag schon bald vor meiner Kameralinse.</p>
+    <!-- method="dialog" = ein Klick auf den Button in diesem Formular schliesst das Fenster, ganz ohne JavaScript -->
+    <form method="dialog">
+        <button class="button" type="submit">Schliessen</button>
+    </form>
+</dialog>
+
+<!-- ===== FUSSZEILE (aria-current bei «Kontakt») ===== -->
+<footer class="footer">
+    <div class="footer-marke">
+        <p class="footer-titel">
+            <strong>Mein Lieblingsobjekt</strong>
+            <img class="stern" src="./img/icons/stern.svg" alt="" width="24" height="24">
+        </p>
+        <p>Fujifilm X100VI</p>
+    </div>
+
+    <nav class="footer-nav" aria-label="Seiten">
+        <p class="footer-titel"><strong>Seiten</strong></p>
+        <ul>
+            <li><a href="./index.html">Startseite</a></li>
+            <li><a href="./ueber-mich.html">Über mich</a></li>
+            <li><a href="./kontakt.html" aria-current="page">Kontakt</a></li>
+        </ul>
+    </nav>
+
+    <p class="footer-copyright"><small>&copy; 2026 Tina · Projekt IM1, Multimedia Production FHGR</small></p>
+</footer>
+
+<!-- ===== LAUFBAND UNTEN ===== -->
+<div class="banner" aria-hidden="true">
+    <p class="banner-text">Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆ Mein Lieblingsobjekt ☆</p>
+</div>
+
+<!-- JavaScript am Ende des body (wie im Unterricht).
+     defer = erst ausführen, wenn das ganze HTML gelesen ist; so findet das Script alle Elemente -->
+<script src="./js/main.js" defer></script>
+</body>
+</html>

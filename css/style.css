@@ -1,0 +1,87 @@
+/* =========================================================
+   STYLE.CSS – eigenes Design
+   Das HTML bindet nur diese eine Datei ein. Die anderen CSS-Dateien
+   holt sie sich selbst per @import (so wie im Unterricht beim Museum-Projekt).
+   ========================================================= */
+
+/* @import = lädt eine andere CSS-Datei in diese hinein.
+   Muss ganz oben in der Datei stehen, sonst ignoriert der Browser es.
+   Reihenfolge: zuerst Reset (alles auf null), dann Schriften, danach unser Design. */
+@import "resets.css";   /* Pfad relativ zu dieser Datei: beide liegen im Ordner css/ */
+@import "fonts.css";    /* Schriften, Schrift-Variablen und Textstile */
+
+
+/* =========================================================
+   FARBEN
+   Light Mode ist der Standard (:root). Der Dark Mode überschreibt
+   nur die Werte, die sich ändern, und nur wenn am <body>-Tag
+   das Attribut data-theme="dark" steht: <body data-theme="dark">
+   Das Attribut setzt später das JavaScript, wenn man auf den Umschalter klickt.
+   Weil alles auf der Seite im body steckt, erben alle Elemente die neuen Farben.
+
+   Wichtig: CSS liest von oben nach unten. Steht dieselbe Variable
+   zweimal im SELBEN Block, gewinnt immer der untere Wert. Darum
+   brauchen Light und Dark getrennte Blöcke mit eigener Bedingung.
+   ========================================================= */
+
+/* --- Light Mode (Standard) --- */
+:root {
+    --color-bg-1: #f9f2eb;                      /* Hintergrund 1: Creme, Haupthintergrund */
+    --color-bg-2: #edd8c5;                      /* Hintergrund 2: Beige, z. B. Karten, Footer */
+    --color-bg-3: #eac9d0;                      /* Hintergrund 3: Rosa, z. B. Navigation, «Meine Bilder» */
+    --color-button: #5d222a;                    /* Button-Hintergrund: Bordeaux */
+    --color-card-akzent: var(--color-bg-2);     /* Karten: verweist auf eine andere Variable */
+    --color-error: #b42318;                     /* Fehlermeldungen im Formular */
+    --color-primary: #321114;                   /* Primär: Textfarbe (fast schwarzes Braun) */
+    --color-text-akzent: var(--color-primary);  /* Text auf Akzent-Karten */
+}
+
+/* --- Dark Mode ---
+   [data-theme="dark"] ist ein Attribut-Selektor: Er trifft das Element,
+   das genau dieses Attribut mit diesem Wert hat. */
+[data-theme="dark"] {
+    --color-bg-1: #321114;
+    --color-bg-2: #5d222a;
+    --color-bg-3: #7a2e38;
+    --color-button: #eac9d0;
+    --color-card-akzent: var(--color-button);
+    --color-error: #ffb4ab;
+    --color-primary: #f9f2eb;
+    --color-text-akzent: #321114;               /* bleibt dunkel, weil die Karten im Dark Mode hell (rosa) sind */
+}
+
+
+/* =========================================================
+   ABSTÄNDE & RADIEN
+   Mobile First: zuerst die Mobile-Werte als Standard,
+   ab 1024px (64rem) überschreiben die Desktop-Werte sie.
+   Gleicher Breakpoint wie in fonts.css, damit alles zusammen umspringt.
+   ========================================================= */
+
+/* --- Mobile (Standard) --- */
+:root {
+    --space-xs: 0.5rem;         /*  8px */
+    --space-s: 0.75rem;         /* 12px */
+    --space-m: 1rem;            /* 16px */
+    --space-gutter: 1rem;       /* 16px – Abstand zwischen Spalten/Karten */
+    --space-l: 1.5rem;          /* 24px */
+    --space-margin: 1.25rem;    /* 20px – Seitenrand links/rechts */
+    --space-xl: 3rem;           /* 48px – Abstand zwischen Sections */
+
+    /* Radien sind auf beiden Geräten gleich, darum nur hier */
+    --radius-card: 1.875rem;    /* 30px – abgerundete Ecken der Karten */
+    --radius-pill: 62.4375rem;  /* sehr gross → ergibt eine Pillenform (z. B. Buttons, Navigation) */
+}
+
+/* --- Desktop (ab 1024px) --- */
+@media (min-width: 64rem) {
+    :root {
+        --space-xs: 0.5rem;     /*  8px */
+        --space-s: 1rem;        /* 16px */
+        --space-m: 1.5rem;      /* 24px */
+        --space-gutter: 1.25rem;/* 20px */
+        --space-l: 2rem;        /* 32px */
+        --space-margin: 2.5rem; /* 40px */
+        --space-xl: 4rem;       /* 64px */
+    }
+}
